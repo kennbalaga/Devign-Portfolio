@@ -1,126 +1,108 @@
 "use client";
 
 import ScrollReveal from "./ScrollReveal";
+import FigmaBoundingBox from "./FigmaBoundingBox";
 
 const projects = [
   {
-    index: "01",
-    title: "MERAKI",
-    category: "Brand Identity",
-    year: "2024",
-    image: "https://picsum.photos/seed/meraki/600/750.jpg",
+    id: 1,
+    frameLabel: "FitHub — 1440",
+    metadata: "FitHub · Web App · 2026",
+    title: "Peer-to-peer gym booking",
+    description:
+      "A seamless booking interface connecting local fitness centers with everyday athletes.",
+    image: "https://picsum.photos/seed/fithub/800/500.jpg",
   },
   {
-    index: "02",
-    title: "UNMARK",
-    category: "Brand Identity",
-    year: "2025",
-    image: "https://picsum.photos/seed/unmark/600/750.jpg",
+    id: 2,
+    frameLabel: "Clazo — Mobile",
+    metadata: "Clazo · Social Platform · 2026",
+    title: "Course-based social network",
+    description:
+      "An interactive academic community platform designed for real-time student collaboration.",
+    image: "https://picsum.photos/seed/clazo/800/500.jpg",
   },
   {
-    index: "03",
-    title: "VOID",
-    category: "Art Direction",
-    year: "2023",
-    image: "https://picsum.photos/seed/void/600/750.jpg",
+    id: 3,
+    frameLabel: "Workforce-Analytics — 1440",
+    metadata: "HRMS Portal · Dashboard UI · 2026",
+    title: "Workforce & attendance analytics",
+    description:
+      "A unified dashboard turning complex attendance logs into clear, actionable visual insights.",
+    image: "https://picsum.photos/seed/workforce/800/500.jpg",
+  },
+  {
+    id: 4,
+    frameLabel: "Unmark-Studio — 1440",
+    metadata: "Unmark · Brand & Web · 2025",
+    title: "Minimalist brand identity system",
+    description:
+      "A stripped-back visual language and web experience built for maximum clarity.",
+    image: "https://picsum.photos/seed/unmark-studio/800/500.jpg",
   },
 ];
 
-function ProjectShowcase() {
+export default function ProjectShowcase() {
   return (
-    <section id="projects" className="w-full py-12 md:py-16 px-6">
-      <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
-          <ScrollReveal delay={200}>
-            <p className="font-body text-xs tracking-widest uppercase text-zinc-500 mb-4">
-              SELECTED WORK
-            </p>
-          </ScrollReveal>
-          <ScrollReveal delay={400}>
-            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[0.95] text-zinc-950">
-              PROJECT SHOWCASE
+    <section id="projects" className="w-full py-24 px-6">
+      <div className="max-w-5xl mx-auto">
+        {/* Section Header Row */}
+        <div className="mb-14">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#10b981] mb-3">
+            SELECTED PROJECTS
+          </p>
+          <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-4">
+            <h2 className="font-display uppercase text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[0.95] text-zinc-950">
+              Recent projects, built to perform.
             </h2>
-          </ScrollReveal>
+            <p className="text-sm md:text-base text-zinc-500">
+              Each frame opens the live project preview.
+            </p>
+          </div>
         </div>
 
-        {/* Gallery */}
-        <div className="relative">
-          <div className="flex items-center justify-center gap-2 md:gap-6">
-            {projects.map((project, index) => (
-              <ScrollReveal key={project.index} delay={600 + index * 200}>
-                <ProjectCard
-                  project={project}
-                  index={index}
-                />
-              </ScrollReveal>
-            ))}
-          </div>
+        {/* 2x2 Project Frame Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16 items-start">
+          {projects.map((project) => (
+            <ScrollReveal key={project.id} delay={200}>
+              <div className="flex flex-col items-start text-left group">
+                {/* Part A — Figma Artboard Frame Label */}
+                <p className="font-mono text-xs md:text-sm text-zinc-500 tracking-tight select-none mb-2.5">
+                  {project.frameLabel}
+                </p>
+
+                {/* Part B — Project Preview Card with FigmaBoundingBox Hover */}
+                <FigmaBoundingBox className="w-full">
+                  <div className="w-full aspect-[16/10] overflow-hidden rounded-lg transition-transform duration-300">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover rounded shadow-sm group-hover:scale-[1.02] transition-transform duration-500"
+                      loading="lazy"
+                      onError={(e) => {
+                        e.target.src = `https://picsum.photos/800/500.jpg?blur=2&seed=${project.id}`;
+                      }}
+                    />
+                  </div>
+                </FigmaBoundingBox>
+
+                {/* Part C — Metadata, Title & Summary */}
+                <div className="mt-5 flex flex-col items-start text-left">
+                  <p className="font-mono text-xs md:text-[13px] text-zinc-500 mb-2">
+                    {project.metadata}
+                  </p>
+                  <h3 className="text-xl md:text-2xl font-bold text-zinc-950 tracking-tight mb-1.5">
+                    {project.title}
+                  </h3>
+                  <p className="text-sm md:text-base text-zinc-500 leading-relaxed">
+                    {project.description}
+                  </p>
+                </div>
+              </div>
+            </ScrollReveal>
+          ))}
         </div>
       </div>
     </section>
   );
 }
-
-function ProjectCard({ project, index }) {
-  const baseScale = 1;
-  const hoverScale = 1.05;
-  const cardWidth = "360px";
-
-  return (
-    <article
-      className="relative group flex-shrink-0 transition-all duration-500 ease-out cursor-pointer"
-      style={{
-        zIndex: 10,
-        opacity: 1,
-        filter: "grayscale(100%)",
-        transform: `scale(${baseScale})`,
-        width: cardWidth,
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.transform = `scale(${hoverScale})`;
-        e.currentTarget.style.filter = "grayscale(0%)";
-        e.currentTarget.style.zIndex = "50";
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.transform = `scale(${baseScale})`;
-        e.currentTarget.style.filter = "grayscale(100%)";
-        e.currentTarget.style.zIndex = "10";
-      }}
-    >
-      {/* Image Container - No rounded corners */}
-      <div className="relative aspect-[4/5] overflow-hidden">
-        <img
-          src={project.image}
-          alt={project.title}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-          loading="lazy"
-        />
-        {/* Dark overlay on hover */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-      </div>
-
-      {/* Metadata - Outside the image, below the card */}
-      <div className="mt-4 flex items-center justify-between opacity-0 translate-y-2 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:translate-y-0">
-        <div className="flex flex-col items-start gap-1">
-          <span className="font-display text-xs tracking-widest uppercase text-zinc-400">
-            {project.index}
-          </span>
-          <h3 className="font-display text-xl md:text-2xl tracking-tight leading-[0.95] text-zinc-950">
-            {project.title}
-          </h3>
-        </div>
-        <div className="flex flex-col items-end gap-1">
-          <span className="font-body text-xs tracking-widest uppercase text-zinc-500">
-            {project.category}
-          </span>
-          <span className="font-body text-xs tracking-widest uppercase text-zinc-500">
-            {project.year}
-          </span>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-export default ProjectShowcase;

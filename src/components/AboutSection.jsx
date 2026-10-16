@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import ScrollReveal from "./ScrollReveal";
+import FigmaBoundingBox from "./FigmaBoundingBox";
 
 export default function AboutSection() {
   const [isHoveringStory, setIsHoveringStory] = useState(false);
@@ -40,16 +41,18 @@ export default function AboutSection() {
                     AVAILABLE FOR WORK
                   </span>
                 </div>
-                <div className="w-full aspect-square max-w-[420px] rounded-2xl bg-zinc-100 border border-zinc-200/80 overflow-hidden">
-                  <img
-                    src="https://picsum.photos/seed/about-portrait/600/600.jpg"
-                    alt="Kenn Balaga portrait"
-                    className="w-full h-full object-cover"
-                    onError={(e) => {
-                      e.target.src = "https://picsum.photos/600/600.jpg?blur=2";
-                    }}
-                  />
-                </div>
+                <FigmaBoundingBox>
+                  <div className="w-full aspect-square max-w-[420px] rounded-2xl bg-zinc-100 border border-zinc-200/80 overflow-hidden">
+                    <img
+                      src="https://picsum.photos/seed/about-portrait/600/600.jpg"
+                      alt="Kenn Balaga portrait"
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.target.src = "https://picsum.photos/600/600.jpg?blur=2";
+                      }}
+                    />
+                  </div>
+                </FigmaBoundingBox>
               </div>
 
               {/* Right Column: Bio & CTA */}

@@ -1,6 +1,7 @@
 "use client";
 
 import ScrollReveal from "./ScrollReveal";
+import FigmaBoundingBox from "./FigmaBoundingBox";
 
 const testimonials = [
   {
@@ -35,7 +36,8 @@ const StarIcon = ({ className = "" }) => (
 
 function TestimonialCard({ testimonial }) {
   return (
-    <article className="bg-zinc-100 border border-zinc-200/80 rounded-2xl p-8 md:p-10 flex flex-col justify-between h-full">
+    <FigmaBoundingBox>
+      <article className="bg-zinc-100 border border-zinc-200/80 rounded-2xl p-8 md:p-10 flex flex-col justify-between h-full">
       {/* Star Rating Row */}
       <div className="flex items-center gap-2 mb-6" aria-label="5 star rating">
         <StarIcon />
@@ -67,7 +69,8 @@ function TestimonialCard({ testimonial }) {
           </p>
         </div>
       </div>
-    </article>
+      </article>
+    </FigmaBoundingBox>
   );
 }
 
