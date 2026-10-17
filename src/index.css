@@ -8,7 +8,16 @@
 
 @layer base {
   html {
-    @apply scroll-smooth;
+    @apply scroll-auto;
+  }
+
+  /* Lenis smooth scroll classes are applied to <html> */
+  html.lenis {
+    height: auto;
+  }
+
+  html.lenis-scrolling {
+    overflow-x: hidden;
   }
   body {
     @apply m-0 antialiased;

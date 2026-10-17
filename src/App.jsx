@@ -1,4 +1,5 @@
 import { useState } from "react";
+import useLenis from "./hooks/useLenis";
 import ServicesSection from "./components/ServicesSection";
 import ProjectShowcase from "./components/ProjectShowcase";
 import AboutSection from "./components/AboutSection";
@@ -10,6 +11,7 @@ import FigmaRulers from "./components/FigmaRulers";
 import ProjectsPage from "./components/ProjectsPage";
 
 function App() {
+  useLenis();
   const [view, setView] = useState("home");
 
   const goProjects = () => setView("projects");
@@ -101,23 +103,27 @@ function App() {
             <ScrollReveal delay={500}>
               <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
                 {/* Primary Button: See projects */}
-                <button
-                  onClick={goProjects}
-                  className="bg-[#0f0f11] hover:bg-zinc-800 text-white px-5 py-3 rounded-xl font-medium text-sm inline-flex items-center gap-2.5 shadow-sm transition-all cursor-pointer"
-                >
-                  See projects
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </button>
+                <FigmaBoundingBox className="overflow-visible">
+                  <button
+                    onClick={goProjects}
+                    className="bg-[#0f0f11] hover:bg-zinc-800 text-white px-5 py-3 rounded-xl font-medium text-sm inline-flex items-center gap-2.5 shadow-sm transition-all cursor-pointer"
+                  >
+                    See projects
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </button>
+                </FigmaBoundingBox>
 
                 {/* Secondary Button: Contact me */}
-                <button className="bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-200/90 px-5 py-3 rounded-xl font-medium text-sm inline-flex items-center gap-2.5 shadow-xs transition-all">
-                  <svg className="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 9l3 3m0 0l-3 3m3-3h-11a2 2 0 012-2V5a2 2 0 012-2h11" />
-                  </svg>
-                  Contact me
-                </button>
+                <FigmaBoundingBox className="overflow-visible">
+                  <button className="bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-200/90 px-5 py-3 rounded-xl font-medium text-sm inline-flex items-center gap-2.5 shadow-xs transition-all">
+                    <svg className="w-4 h-4 text-[#10b981]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 9l3 3m0 0l-3 3m3-3h-11a2 2 0 012-2V5a2 2 0 012-2h11" />
+                    </svg>
+                    Contact me
+                  </button>
+                </FigmaBoundingBox>
               </div>
             </ScrollReveal>
 

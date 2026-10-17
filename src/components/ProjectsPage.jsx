@@ -89,17 +89,19 @@ export default function ProjectsPage({ onBack, onProjects }) {
           </nav>
 
           {/* Right Side - CTA Button */}
-          <a href="#contact" className="bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-200/90 px-5 py-3 rounded-xl font-medium text-sm inline-flex items-center gap-2.5 shadow-xs transition-all">
-            <svg className="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 9l3 3m0 0l-3 3m3-3h-11a2 2 0 01-2-2V5a2 2 0 012-2h11" />
-            </svg>
-            Contact me
-          </a>
+          <FigmaBoundingBox className="overflow-visible">
+            <a href="#contact" className="bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-200/90 px-5 py-3 rounded-xl font-medium text-sm inline-flex items-center gap-2.5 shadow-xs transition-all">
+              <svg className="w-4 h-4 text-[#10b981]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 9l3 3m0 0l-3 3m3-3h-11a2 2 0 012-2V5a2 2 0 012-2h11" />
+              </svg>
+              Contact me
+            </a>
+          </FigmaBoundingBox>
         </div>
       </header>
       <FigmaRulers />
 
-      <div className="max-w-5xl mx-auto px-6 pt-20 py-16">
+      <div className="max-w-5xl mx-auto px-6 pt-32 py-16">
         {/* Top Figma Frame Breadcrumb */}
         <div className={`flex items-center gap-2 font-mono text-xs md:text-sm uppercase mb-6 ${isVisible ? "animate-fade-in" : "opacity-0"}`}>
           <span
