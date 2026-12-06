@@ -51,7 +51,7 @@ export default function ProjectsPage({ onBack, onProjects }) {
   }, []);
 
   return (
-    <div className="min-h-screen w-full bg-[#f4f4f1] bg-[radial-gradient(#d4d4d0_1px,transparent_1px)] [background-size:16px_16px]">
+    <div className="min-h-screen w-full bg-[#f4f4f1] bg-[radial-gradient(#d4d4d0_1px,transparent_1px)] [background-size:16px_16px] dark:bg-zinc-900 dark:bg-[radial-gradient(#1a1a1a_1px,transparent_1px)]">
       {/* Top Navigation - Fixed */}
       <header className="fixed top-0 left-0 right-0 h-20 z-50 bg-[#f4f4f1]/90 backdrop-blur-md border-b border-zinc-200/80">
         <div className="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">

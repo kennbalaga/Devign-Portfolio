@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import useLenis from "./hooks/useLenis";
+import useTheme from "./hooks/useTheme";
 import ServicesSection from "./components/ServicesSection";
 import ProjectShowcase from "./components/ProjectShowcase";
 import AboutSection from "./components/AboutSection";
@@ -10,9 +11,11 @@ import FigmaBoundingBox from "./components/FigmaBoundingBox";
 import FigmaRulers from "./components/FigmaRulers";
 import ProjectsPage from "./components/ProjectsPage";
 import LoadingScreen from "./components/LoadingScreen";
+import ThemeToggle from "./components/ThemeToggle";
 
 function App() {
   useLenis();
+  const [isDark, toggleTheme] = useTheme();
   const [view, setView] = useState("home");
   const [status, setStatus] = useState(
     import.meta.env.VITE_SHOW_PRELOADER !== "false" ? "loading" : "ready"
@@ -39,7 +42,7 @@ function App() {
         ) : (
         <>
           {/* Top Navigation - Fixed */}
-          <header className="fixed top-0 left-0 right-0 h-20 z-50 bg-[#f4f4f1]/90 backdrop-blur-md border-b border-zinc-200/80">
+          <header className="fixed top-0 left-0 right-0 h-20 z-50 bg-[#f4f4f1]/90 backdrop-blur-md border-b border-zinc-200/80 dark:bg-zinc-900/90 dark:border-zinc-700/80">
             <div className="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
               {/* Figma-style Breadcrumb Brand Logo - Far Left */}
               <a href="#" className="flex items-center gap-2.5 select-none" aria-label="DEVINE Portfolio">
@@ -66,12 +69,15 @@ function App() {
               </nav>
 
               {/* Right Side - CTA Button */}
-              <a href="#contact" className="bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-200/90 px-5 py-3 rounded-xl font-medium text-sm inline-flex items-center gap-2.5 shadow-xs transition-all">
-                <svg className="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <a href="#contact" className="bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-200/90 px-5 py-3 rounded-xl font-medium text-sm inline-flex items-center gap-2.5 shadow-xs transition-all dark:bg-zinc-900 dark:text-white dark:border-zinc-700 dark:hover:bg-zinc-800">
+                <svg className="w-4 h-4 text-sky-500 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 9l3 3m0 0l-3 3m3-3h-11a2 2 0 01-2-2V5a2 2 0 012-2h11" />
                 </svg>
                 Contact me
               </a>
+
+              {/* Theme Toggle */}
+              <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
             </div>
           </header>
           {import.meta.env.VITE_SHOW_FIGMA_RULERS !== "false" && <FigmaRulers />}
@@ -87,7 +93,7 @@ function App() {
                 <div className="relative">
                   <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-slow"></div>
                 </div>
-                <span className="font-body text-xs tracking-widest uppercase text-zinc-500">AVAILABLE FOR WORK</span>
+                <span className="font-body text-xs tracking-widest uppercase text-zinc-500 dark:text-zinc-400">AVAILABLE FOR WORK</span>
               </div>
             </ScrollReveal>
 
@@ -95,7 +101,7 @@ function App() {
             <ScrollReveal delay={300}>
               <FigmaBoundingBox className="overflow-visible px-4 py-1">
                 <div className="relative inline-block">
-                  <h1 className="font-display text-zinc-950 tracking-tight leading-[0.85] select-none" style={{ fontSize: 'clamp(8.5rem, 15vw, 24rem)', lineHeight: 0.85, letterSpacing: '0.01em' }}>
+                  <h1 className="font-display text-zinc-950 tracking-tight leading-[0.85] select-none dark:text-zinc-100" style={{ fontSize: 'clamp(8.5rem, 15vw, 24rem)', lineHeight: 0.85, letterSpacing: '0.01em' }}>
                     DEVIGN
                   </h1>
                 </div>
@@ -104,7 +110,7 @@ function App() {
 
             {/* Subheading */}
             <ScrollReveal delay={400}>
-              <p className="mt-8 font-body text-zinc-500 uppercase tracking-wider leading-relaxed text-center max-w-[700px] px-4" style={{ fontSize: 'clamp(0.75rem, 1.2vw, 1rem)', lineHeight: 1.6 }}>
+              <p className="mt-8 font-body text-zinc-500 uppercase tracking-wider leading-relaxed text-center max-w-[700px] px-4 dark:text-zinc-400" style={{ fontSize: 'clamp(0.75rem, 1.2vw, 1rem)', lineHeight: 1.6 }}>
                 SPECIALIZED IN DESIGNING AND DEVELOPING RESPONSIVE WEB
                 <br />
                 INTERFACES THAT BALANCE AESTHETICS, USABILITY, AND PERFORMANCE
@@ -146,25 +152,25 @@ function App() {
                 }} />
                 <div className="flex w-max items-center gap-12 animate-marquee" style={{ animationDuration: '20s' }}>
                   <div className="flex items-center gap-12 shrink-0">
-                    <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap">
+                    <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
                       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M19 5v14H5V5h14m0-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2z" />
                       </svg>
                       Taskgen
                     </span>
-                    <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap">
+                    <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                       </svg>
                       Trackly
                     </span>
-                    <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap">
+                    <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
                       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" />
                       </svg>
                       Finte
                     </span>
-                    <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap">
+                    <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
                       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
                       </svg>
@@ -172,25 +178,25 @@ function App() {
                     </span>
                   </div>
                   <div className="flex items-center gap-12 shrink-0">
-                    <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap">
+                    <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
                       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M19 5v14H5V5h14m0-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2z" />
                       </svg>
                       Taskgen
                     </span>
-                    <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap">
+                    <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                       </svg>
                       Trackly
                     </span>
-                    <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap">
+                    <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
                       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" />
                       </svg>
                       Finte
                     </span>
-                    <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap">
+                    <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
                       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
                       </svg>
@@ -203,7 +209,7 @@ function App() {
           </div>
 
           <div className="absolute bottom-8 md:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 w-full">
-            <span className="font-body text-xs tracking-widest uppercase text-zinc-400">SCROLL TO EXPLORE</span>
+            <span className="font-body text-xs tracking-widest uppercase text-zinc-400 dark:text-zinc-500">SCROLL TO EXPLORE</span>
             <svg className="w-5 h-5 text-zinc-400 animate-bounce-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
             </svg>
@@ -238,37 +244,37 @@ function App() {
               }} />
               <div className="flex w-max items-center gap-12 animate-marquee" style={{ animationDuration: '20s' }}>
                 <div className="flex items-center gap-12 shrink-0">
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap">
+                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
                     </svg>
                     React
                   </span>
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap">
+                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
                     </svg>
                     Tailwind CSS
                   </span>
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap">
+                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
                     </svg>
                     TypeScript
                   </span>
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap">
+                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
                     </svg>
                     Next.js
                   </span>
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap">
+                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
                     </svg>
                     Figma
                   </span>
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap">
+                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
                     </svg>
@@ -276,37 +282,37 @@ function App() {
                   </span>
                 </div>
                 <div className="flex items-center gap-12 shrink-0">
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap">
+                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
                     </svg>
                     React
                   </span>
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap">
+                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
                     </svg>
                     Tailwind CSS
                   </span>
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap">
+                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
                     </svg>
                     TypeScript
                   </span>
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap">
+                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
                     </svg>
                     Next.js
                   </span>
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap">
+                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
                     </svg>
                     Figma
                   </span>
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap">
+                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
                     </svg>

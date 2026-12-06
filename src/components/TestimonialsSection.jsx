@@ -37,7 +37,7 @@ const StarIcon = ({ className = "" }) => (
 function TestimonialCard({ testimonial }) {
   return (
     <FigmaBoundingBox>
-      <article className="bg-zinc-100 border border-zinc-200/80 rounded-2xl p-8 md:p-10 flex flex-col justify-between h-full">
+      <article className="bg-zinc-100 border border-zinc-200/80 rounded-2xl p-8 md:p-10 flex flex-col justify-between h-full dark:bg-zinc-800 dark:border-zinc-700">
       {/* Star Rating Row */}
       <div className="flex items-center gap-2 mb-6" aria-label="5 star rating">
         <StarIcon />
@@ -48,7 +48,7 @@ function TestimonialCard({ testimonial }) {
       </div>
 
       {/* Quote Text */}
-      <p className="font-body text-sm md:text-base leading-relaxed uppercase text-zinc-600 mb-8">
+      <p className="font-body text-sm md:text-base leading-relaxed uppercase text-zinc-600 mb-8 dark:text-zinc-300">
         {testimonial.quote}
       </p>
 
@@ -60,10 +60,10 @@ function TestimonialCard({ testimonial }) {
           </span>
         </div>
         <div>
-          <p className="font-display text-sm md:text-base tracking-wide text-zinc-950">
+          <p className="font-display text-sm md:text-base tracking-wide text-zinc-950 dark:text-zinc-100">
             {testimonial.author}
           </p>
-          <p className="font-body text-xs md:text-sm uppercase tracking-wider text-zinc-500 mt-0.5">
+          <p className="font-body text-xs md:text-sm uppercase tracking-wider text-zinc-500 mt-0.5 dark:text-zinc-400">
             {testimonial.role}
           </p>
         </div>
@@ -75,9 +75,9 @@ function TestimonialCard({ testimonial }) {
 
 function StatsCard() {
   return (
-    <article className="bg-zinc-950 text-white rounded-2xl p-8 md:p-10 flex flex-col justify-between h-full min-h-[280px]">
+    <article className="bg-zinc-950 text-white rounded-2xl p-8 md:p-10 flex flex-col justify-between h-full min-h-[280px] dark:bg-zinc-800">
       {/* Top Label */}
-      <div className="font-body text-sm md:text-base uppercase tracking-wider text-zinc-300 leading-snug">
+      <div className="font-body text-sm md:text-base uppercase tracking-wider text-zinc-300 leading-snug dark:text-zinc-400">
         <p>I'VE WORKED WITH</p>
         <p className="font-display font-bold text-lg md:text-xl text-white mt-1">50+ HAPPY CLIENTS</p>
       </div>
@@ -87,7 +87,7 @@ function StatsCard() {
         <div className="font-display text-5xl md:text-6xl tracking-tight text-white mb-2">
           98%
         </div>
-        <p className="font-body text-sm md:text-base uppercase tracking-wider text-zinc-300">
+        <p className="font-body text-sm md:text-base uppercase tracking-wider text-zinc-300 dark:text-zinc-400">
           SATISFACTION RATE
         </p>
       </div>

@@ -52,7 +52,7 @@ export default function LoadingScreen({ onComplete }) {
 
   return (
     <div
-      className={`fixed inset-0 z-[60] bg-[#f4f4f1] overflow-hidden flex items-center justify-center text-center ${
+      className={`fixed inset-0 z-[60] bg-[#f4f4f1] overflow-hidden flex items-center justify-center text-center dark:bg-zinc-900 ${
         exiting
           ? "animate-loading-fade-out pointer-events-none"
           : "animate-loading-fade-in"
@@ -72,7 +72,7 @@ export default function LoadingScreen({ onComplete }) {
 
       {/* Label at top-center, just above the progress bar */}
       <div className="absolute top-[45%] left-1/2 -translate-x-1/2 flex flex-col items-center gap-1">
-        <span className="font-body text-[11px] font-medium tracking-widest uppercase text-zinc-400">
+        <span className="font-body text-[11px] font-medium tracking-widest uppercase text-zinc-400 dark:text-zinc-300">
           PREPARING PORTFOLIO
         </span>
       </div>
@@ -88,7 +88,7 @@ export default function LoadingScreen({ onComplete }) {
             }}
           />
         </div>
-        <span className="font-body text-[13px] font-semibold text-zinc-900">
+        <span className="font-body text-[13px] font-semibold text-zinc-900 dark:text-zinc-100">
           {progress}%
         </span>
       </div>

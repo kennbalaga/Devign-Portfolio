@@ -81,7 +81,7 @@ export default function ServicesSection() {
 
                   {/* Bottom Gradient Scrim — for text legibility (consistent, no hover pop) */}
                   <div
-                    className="absolute inset-0 rounded-2xl bg-gradient-to-t from-black/80 via-black/35 to-transparent transition-all duration-500 pointer-events-none"
+                    className="absolute inset-0 rounded-2xl bg-gradient-to-t from-black/80 via-black/35 to-transparent transition-all duration-500 pointer-events-none dark:from-zinc-900/90 dark:via-zinc-900/50"
                   />
 
                   {/* Content Wrapper — pinned to bottom */}
@@ -92,7 +92,7 @@ export default function ServicesSection() {
                         <span className="text-xs font-medium text-white/80 tracking-tight mb-2 block">
                           {service.number} · {service.category}
                         </span>
-                        <h3 className="text-2xl md:text-3xl font-bold text-white leading-tight tracking-tight">
+                        <h3 className="text-2xl md:text-3xl font-bold text-white leading-tight tracking-tight dark:text-zinc-100">
                           {service.title}
                         </h3>
                       </div>
@@ -109,10 +109,10 @@ export default function ServicesSection() {
                       className="grid grid-rows-[0fr] opacity-0 group-hover:grid-rows-[1fr] group-hover:opacity-100 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                     >
                       <div className="overflow-hidden">
-                        <p className="pt-4 text-sm text-white/80 leading-relaxed">
+                        <p className="pt-4 text-sm text-white/80 leading-relaxed dark:text-zinc-200">
                           {service.description}
                         </p>
-                        <div className="pt-5 flex flex-wrap items-center gap-4 text-xs font-semibold text-white/90 tracking-tight">
+                        <div className="pt-5 flex flex-wrap items-center gap-4 text-xs font-semibold text-white/90 tracking-tight dark:text-zinc-300">
                           {service.tags.map((tag) => (
                             <span key={tag}>{tag}</span>
                           ))}

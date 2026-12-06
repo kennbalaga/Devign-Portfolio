@@ -40,7 +40,7 @@ export default function AboutSection() {
                 </span>
               </div>
               <FigmaBoundingBox>
-                <div className="w-full aspect-square max-w-[420px] rounded-2xl bg-zinc-100 border border-zinc-200/80 overflow-hidden">
+                <div className="w-full aspect-square max-w-[420px] rounded-2xl bg-zinc-100 border border-zinc-200/80 overflow-hidden dark:bg-zinc-800 dark:border-zinc-700">
                   <img
                     src="https://picsum.photos/seed/about-portrait/600/600.jpg"
                     alt="Kenn Balaga portrait"
@@ -124,11 +124,11 @@ export default function AboutSection() {
                 {/* Facebook */}
                 <a
                   href="#"
-                  className="relative w-10 h-10 rounded-lg border border-zinc-200/80 flex items-center justify-center transition-all duration-300 hover:border-zinc-300 hover:bg-zinc-100 hover:scale-105 group"
+                  className="relative w-10 h-10 rounded-lg border border-zinc-200/80 flex items-center justify-center transition-all duration-300 hover:border-zinc-300 hover:bg-zinc-100 hover:scale-105 group dark:border-zinc-700 dark:hover:bg-zinc-800/50"
                   aria-label="Facebook"
                 >
                   <svg
-                    className="w-5 h-5 text-zinc-400 group-hover:text-black transition-colors"
+                    className="w-5 h-5 text-zinc-400 group-hover:text-black transition-colors dark:group-hover:text-white"
                     fill="currentColor"
                     viewBox="0 0 24 24"
                     aria-hidden="true"
@@ -140,11 +140,11 @@ export default function AboutSection() {
                 {/* LinkedIn */}
                 <a
                   href="#"
-                  className="relative w-10 h-10 rounded-lg border border-zinc-200/80 flex items-center justify-center transition-all duration-300 hover:border-zinc-300 hover:bg-zinc-100 hover:scale-105 group"
+                  className="relative w-10 h-10 rounded-lg border border-zinc-200/80 flex items-center justify-center transition-all duration-300 hover:border-zinc-300 hover:bg-zinc-100 hover:scale-105 group dark:border-zinc-700 dark:hover:bg-zinc-800/50"
                   aria-label="LinkedIn"
                 >
                   <svg
-                    className="w-5 h-5 text-zinc-400 group-hover:text-black transition-colors"
+                    className="w-5 h-5 text-zinc-400 group-hover:text-black transition-colors dark:group-hover:text-white"
                     fill="currentColor"
                     viewBox="0 0 24 24"
                     aria-hidden="true"
@@ -156,11 +156,11 @@ export default function AboutSection() {
                 {/* Telegram / Paper Plane */}
                 <a
                   href="#"
-                  className="relative w-10 h-10 rounded-full border border-zinc-200/80 flex items-center justify-center transition-all duration-300 hover:border-zinc-300 hover:bg-zinc-100 hover:scale-105 group"
+                  className="relative w-10 h-10 rounded-full border border-zinc-200/80 flex items-center justify-center transition-all duration-300 hover:border-zinc-300 hover:bg-zinc-100 hover:scale-105 group dark:border-zinc-700 dark:hover:bg-zinc-800/50"
                   aria-label="Telegram"
                 >
                   <svg
-                    className="w-5 h-5 text-zinc-400 group-hover:text-black transition-colors"
+                    className="w-5 h-5 text-zinc-400 group-hover:text-black transition-colors dark:group-hover:text-white"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"

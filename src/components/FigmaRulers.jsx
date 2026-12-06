@@ -53,9 +53,9 @@ export default function FigmaRulers() {
   return (
     <div className="absolute inset-0 pointer-events-none select-none z-30 overflow-hidden" aria-hidden="true">
       {/* Top Horizontal Ruler — scrolls with page, sits below navbar */}
-      <div className="absolute top-20 left-0 right-0 h-6 bg-[#efefe9]/85 backdrop-blur-xs border-b border-zinc-300/80 flex items-end overflow-hidden z-0 relative">
+      <div className="absolute top-20 left-0 right-0 h-6 bg-[#efefe9]/85 backdrop-blur-xs border-b border-zinc-300/80 flex items-end overflow-hidden z-0 relative dark:bg-zinc-800/85 dark:border-zinc-700/80">
         {/* Corner Intersection Square */}
-        <div className="w-6 h-6 shrink-0 bg-[#efefe9] border-r border-b border-zinc-300/80" />
+        <div className="w-6 h-6 shrink-0 bg-[#efefe9] border-r border-b border-zinc-300/80 dark:bg-zinc-800 dark:border-zinc-700" />
 
         {/* Tick Marks & Pixel Numbers Track */}
         <div className="relative flex-1 h-full flex items-start pl-1 pt-0.5 border-l border-zinc-400/60">
@@ -65,7 +65,7 @@ export default function FigmaRulers() {
               className="w-[100px] shrink-0 h-full border-l border-zinc-400/60 relative flex items-start pl-1 pt-0.5"
             >
               {/* Pixel number */}
-              <span className="font-mono text-[9px] leading-none text-zinc-400/80 whitespace-nowrap">
+              <span className="font-mono text-[9px] leading-none text-zinc-400/80 whitespace-nowrap dark:text-zinc-500">
                 {tick}
               </span>
 
@@ -73,11 +73,11 @@ export default function FigmaRulers() {
               {[10, 20, 30, 40].map((minor) => (
                 <div
                   key={minor}
-                  className={`absolute bottom-0 left-[${minor}px] h-1 border-r border-zinc-300/60`}
+                  className={`absolute bottom-0 left-[${minor}px] h-1 border-r border-zinc-300/60 dark:border-zinc-700/60`}
                 />
               ))}
               {/* Medium tick at 50px */}
-              <div className="absolute bottom-0 left-[50px] h-1.5 border-r border-zinc-400/60" />
+              <div className="absolute bottom-0 left-[50px] h-1.5 border-r border-zinc-400/60 dark:border-zinc-600/60" />
             </div>
           ))}
 
@@ -99,7 +99,7 @@ export default function FigmaRulers() {
       {/* Left Vertical Ruler — scrolls with page, spans full document height */}
       <div
         ref={leftRulerRef}
-        className="absolute top-[calc(5rem+1.5rem)] left-0 bottom-0 w-6 bg-[#efefe9]/85 border-r border-zinc-300/80 flex flex-col justify-start overflow-hidden z-0 relative"
+        className="absolute top-[calc(5rem+1.5rem)] left-0 bottom-0 w-6 bg-[#efefe9]/85 border-r border-zinc-300/80 flex flex-col justify-start overflow-hidden z-0 relative dark:bg-zinc-800/85 dark:border-zinc-700/80"
       >
         {/* Left ruler horizontal tracking line (green) */}
         <div
@@ -114,7 +114,7 @@ export default function FigmaRulers() {
           >
             {/* Rotated pixel number */}
             <span
-              className="-rotate-90 origin-top-left translate-y-3.5 translate-x-0.5 font-mono text-[9px] leading-none text-zinc-400/80 whitespace-nowrap absolute top-1 left-1"
+              className="-rotate-90 origin-top-left translate-y-3.5 translate-x-0.5 font-mono text-[9px] leading-none text-zinc-400/80 whitespace-nowrap absolute top-1 left-1 dark:text-zinc-500"
             >
               {tick}
             </span>
@@ -123,11 +123,11 @@ export default function FigmaRulers() {
             {[10, 20, 30, 40].map((minor) => (
               <div
                 key={minor}
-                className={`absolute top-[${minor}px] right-0 w-1 border-b border-zinc-300/60`}
+                className={`absolute top-[${minor}px] right-0 w-1 border-b border-zinc-300/60 dark:border-zinc-700/60`}
               />
             ))}
             {/* Medium tick at 50px */}
-            <div className="absolute top-[50px] right-0 w-1.5 border-b border-zinc-400/60" />
+            <div className="absolute top-[50px] right-0 w-1.5 border-b border-zinc-400/60 dark:border-zinc-600/60" />
           </div>
         ))}
       </div>

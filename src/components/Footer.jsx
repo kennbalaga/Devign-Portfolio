@@ -25,21 +25,21 @@ const bottomLinks = ["Newsletter", "Journal", "RSS"];
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-transparent text-zinc-950 pt-16 pb-12 px-6 md:px-12 relative z-40 select-none">
+    <footer className="w-full bg-transparent text-zinc-950 pt-16 pb-12 px-6 md:px-12 relative z-40 select-none dark:text-zinc-100">
       <div className="max-w-6xl mx-auto flex flex-col">
         {/* Top Tier — 4-Column Navigation Link Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 pb-14 border-b border-zinc-200/80">
           {footerLinks.map((column) => (
             <div key={column.header}>
-              <span className="text-[11px] font-mono uppercase tracking-[0.15em] text-zinc-500 mb-5 block">
+              <span className="text-[11px] font-mono uppercase tracking-[0.15em] text-zinc-500 mb-5 block dark:text-zinc-400">
                 {column.header}
               </span>
-              <div className="flex flex-col space-y-3 text-sm font-medium text-zinc-600">
+              <div className="flex flex-col space-y-3 text-sm font-medium text-zinc-600 dark:text-zinc-300">
                 {column.links.map((link) => (
                   <a
                     key={link}
                     href="#"
-                    className="hover:text-zinc-950 hover:translate-x-0.5 transition-all w-fit"
+                    className="hover:text-zinc-950 hover:translate-x-0.5 transition-all w-fit dark:hover:text-zinc-100"
                   >
                     {link}
                   </a>
@@ -67,16 +67,16 @@ export default function Footer() {
 
         {/* Bottom Tier — Copyright, Secondary Links & Back to Top */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-          <div className="text-zinc-950">
+          <div className="text-zinc-950 dark:text-zinc-100">
             © {new Date().getFullYear()} {import.meta.env.VITE_SITE_NAME ?? "DEVIGN"}. All rights reserved.
           </div>
           <div className="flex items-center gap-6">
-            <div className="hidden sm:flex items-center gap-6 text-sm font-medium text-zinc-600">
+            <div className="hidden sm:flex items-center gap-6 text-sm font-medium text-zinc-600 dark:text-zinc-300">
               {bottomLinks.map((link) => (
                 <a
                   key={link}
                   href="#"
-                  className="hover:text-zinc-950 transition-colors font-medium"
+                  className="hover:text-zinc-950 transition-colors font-medium dark:hover:text-zinc-100"
                 >
                   {link}
                 </a>
@@ -84,7 +84,7 @@ export default function Footer() {
             </div>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="px-3.5 py-2 rounded-md border border-zinc-300 bg-white hover:bg-zinc-100 hover:border-zinc-400 text-zinc-950 text-xs font-medium inline-flex items-center gap-1.5 transition-all cursor-pointer"
+              className="px-3.5 py-2 rounded-md border border-zinc-300 bg-white hover:bg-zinc-100 hover:border-zinc-400 text-zinc-950 text-xs font-medium inline-flex items-center gap-1.5 transition-all cursor-pointer dark:border-zinc-700 dark:bg-zinc-800 dark:hover:bg-zinc-700 dark:text-zinc-100"
             >
               Back to top
               <span className="text-[10px]">↑</span>
