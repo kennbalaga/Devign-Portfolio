@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useState } from "react";
 
@@ -52,23 +52,14 @@ export default function LoadingScreen({ onComplete }) {
 
   return (
     <div
-      className={`fixed inset-0 z-[60] bg-[#f4f4f1] overflow-hidden flex items-center justify-center text-center dark:bg-zinc-900 ${
+      className={`fixed inset-0 z-[60] bg-[#050505] overflow-hidden flex items-center justify-center text-center ${
         exiting
           ? "animate-loading-fade-out pointer-events-none"
           : "animate-loading-fade-in"
       }`}
       aria-label="Loading portfolio"
     >
-      {/* Subtle pixel grid matching the site canvas background */}
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage: 'radial-gradient(#d4d4d0 1px, transparent 1px)',
-          backgroundSize: "16px 16px",
-          opacity: exiting ? 0 : 1,
-          transition: "opacity 0.6s ease",
-        }}
-      />
+
 
       {/* Label at top-center, just above the progress bar */}
       <div className="absolute top-[45%] left-1/2 -translate-x-1/2 flex flex-col items-center gap-1">
@@ -79,9 +70,9 @@ export default function LoadingScreen({ onComplete }) {
 
       {/* Progress line + percent dead-center */}
       <div className="absolute top-[50%] left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 w-full max-w-[280px]">
-        <div className="w-full h-[3px] bg-zinc-200 rounded-full overflow-hidden">
+        <div className="w-full h-[3px] bg-white/10 rounded-full overflow-hidden">
           <div
-            className="h-full bg-emerald-500 rounded-full shadow-[0_0_12px_rgba(16,185,129,0.5)]"
+            className="h-full bg-blue-500 rounded-full shadow-[0_0_12px_rgba(59,130,246,0.5)]"
             style={{
               width: `${progress}%`,
               transition: "width 0.2s ease-out",
@@ -95,3 +86,5 @@ export default function LoadingScreen({ onComplete }) {
     </div>
   );
 }
+
+

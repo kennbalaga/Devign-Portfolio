@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 /*
  * Tailwind v4 no longer auto-loads tailwind.config.js, so the `darkMode: "class"`
@@ -30,18 +30,15 @@
   body {
     @apply m-0 antialiased;
     font-family: var(--font-body);
-    background-color: #f4f4f1;
-    background-image: 
-      radial-gradient(#d4d4d0 1px, transparent 1px);
-    background-size: 16px 16px;
-    color: #18181b;
+    background-color: #050505;
+    background-image: none;
+    color: #fafafa;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   .dark body {
-    background-color: #0f0f11;
-    background-image: 
-      radial-gradient(#1a1a1a 1px, transparent 1px);
+    background-color: #050505;
+    background-image: none;
     color: #fafafa;
   }
 
@@ -153,3 +150,4 @@
   }
 
 }
+

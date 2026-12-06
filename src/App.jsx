@@ -1,7 +1,8 @@
-import { useState, useEffect, useRef } from "react";
+﻿import { useState, useEffect, useRef } from "react";
 import useLenis, { getLenis } from "./hooks/useLenis";
 import useTheme from "./hooks/useTheme";
 import ServicesSection from "./components/ServicesSection";
+import TechStackSection from "./components/TechStackSection";
 import ProjectShowcase from "./components/ProjectShowcase";
 import AboutSection from "./components/AboutSection";
 import TestimonialsSection from "./components/TestimonialsSection";
@@ -11,6 +12,7 @@ import FigmaBoundingBox from "./components/FigmaBoundingBox";
 import ProjectsPage from "./components/ProjectsPage";
 import LoadingScreen from "./components/LoadingScreen";
 import ThemeToggle from "./components/ThemeToggle";
+import MatrixRain from "./components/MatrixRain";
 import { siteName, siteTitle, contactEmail } from "./config";
 
 function App() {
@@ -97,7 +99,7 @@ function App() {
             <div className="w-full px-10 md:px-20 lg:px-16 h-20 flex items-center justify-between">
               <a
                 href="#"
-                className="font-display uppercase text-[18px] md:text-[20px] tracking-[0.01em] text-[#141414] dark:text-zinc-100 select-none"
+                className="font-display uppercase text-[18px] md:text-[20px] tracking-[0.01em] text-[#F7F3EE] select-none mix-blend-difference"
                 aria-label={`${siteName} home`}
               >
                 {siteName}
@@ -165,7 +167,7 @@ function App() {
                         }}
                       >
                         <span className="font-body text-[15px] md:text-base tracking-[0.01em] text-[#141414] dark:text-zinc-100">{item.label}</span>
-                        <span className="text-[#141414]/55 dark:text-zinc-400 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" aria-hidden="true">â€º</span>
+                        <span className="text-[#141414]/55 dark:text-zinc-400 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" aria-hidden="true">Ã¢â‚¬Âº</span>
                       </button>
                     </li>
                   ))}
@@ -182,7 +184,7 @@ function App() {
                   >
                     Get in touch
                   </a>
-                  <p className="mt-2 text-xs text-[#141414]/45 dark:text-zinc-500">Philippines Â· English</p>
+                  <p className="mt-2 text-xs text-[#141414]/45 dark:text-zinc-500">Philippines Ã‚Â· English</p>
 
                   <div className="mt-6 flex items-center gap-5 text-[#141414]/55 dark:text-zinc-400">
                     <a href="#" tabIndex={menuOpen ? 0 : -1} aria-label="LinkedIn" className="hover:text-[#141414] transition-colors duration-300 dark:hover:text-zinc-100">
@@ -209,9 +211,10 @@ function App() {
           </div>
 
           {/* Main Content */}
-          <div className="pt-20">
-ï»¿        {/* Hero Section */}
-        <main className="relative min-h-[calc(100vh-5rem)] w-full flex flex-col items-center justify-center px-2 md:px-4 py-16 md:py-24">
+          <div>
+        {/* Hero Section */}
+        <main className="relative min-h-screen w-full flex flex-col items-center justify-center px-2 md:px-4 pt-28 pb-24 bg-[#02050a] overflow-hidden">
+          <MatrixRain />
           <div className="flex flex-col items-center justify-center text-center w-full max-w-4xl mx-auto relative z-10">
             {/* Status Badge */}
             <ScrollReveal delay={200}>
@@ -219,7 +222,7 @@ function App() {
                 <div className="relative">
                   <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-slow"></div>
                 </div>
-                <span className="font-body text-xs tracking-widest uppercase text-zinc-500 dark:text-zinc-400">AVAILABLE FOR WORK</span>
+                <span className="font-body text-xs tracking-widest uppercase text-zinc-300/80">AVAILABLE FOR WORK</span>
               </div>
             </ScrollReveal>
 
@@ -227,10 +230,7 @@ function App() {
             <ScrollReveal delay={300}>
               <FigmaBoundingBox className="overflow-visible px-4 py-1">
                 <div className="relative inline-block">
-                  <h1
-                    className="font-display uppercase text-zinc-950 tracking-tight select-none dark:text-zinc-100"
-                    style={{ fontSize: 'clamp(1.9rem, 6.2vw, 7rem)', lineHeight: 0.92, letterSpacing: '0.01em' }}
-                  >
+                  <h1 className="font-display uppercase text-5xl md:text-7xl lg:text-8xl tracking-tight leading-[0.95] text-[#F7F3EE] select-none">
                     <span className="block whitespace-nowrap">Designing With Purpose</span>
                     <span className="block whitespace-nowrap">Coding With Precision</span>
                   </h1>
@@ -240,7 +240,7 @@ function App() {
 
             {/* Subheading */}
             <ScrollReveal delay={400}>
-              <p className="mt-8 font-body text-zinc-500 uppercase tracking-wider leading-relaxed text-center max-w-[700px] px-4 dark:text-zinc-400" style={{ fontSize: 'clamp(0.75rem, 1.2vw, 1rem)', lineHeight: 1.6 }}>
+              <p className="mt-8 font-body text-zinc-300/75 uppercase tracking-wider leading-relaxed text-center max-w-[700px] px-4" style={{ fontSize: 'clamp(0.75rem, 1.2vw, 1rem)', lineHeight: 1.6 }}>
                 SPECIALIZED IN DESIGNING AND DEVELOPING RESPONSIVE WEB
                 <br />
                 INTERFACES THAT BALANCE AESTHETICS, USABILITY, AND PERFORMANCE
@@ -253,7 +253,7 @@ function App() {
                 <FigmaBoundingBox className="overflow-visible">
                   <button
                     onClick={goProjects}
-                    className="bg-[#0f0f11] hover:bg-zinc-800 text-white px-5 py-3 rounded-xl font-medium text-sm inline-flex items-center gap-2.5 shadow-sm transition-all cursor-pointer"
+                    className="bg-[#F7F3EE] hover:bg-white text-[#141414] px-5 py-3 rounded-xl font-medium text-sm inline-flex items-center gap-2.5 shadow-sm transition-all cursor-pointer"
                   >
                     See projects
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -263,8 +263,8 @@ function App() {
                 </FigmaBoundingBox>
 
                 <FigmaBoundingBox className="overflow-visible">
-                  <button className="bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-200/90 px-5 py-3 rounded-xl font-medium text-sm inline-flex items-center gap-2.5 shadow-xs transition-all">
-                    <svg className="w-4 h-4 text-[#10b981]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <button className="bg-transparent hover:bg-white/10 text-[#F7F3EE] border border-[#F7F3EE]/30 px-5 py-3 rounded-xl font-medium text-sm inline-flex items-center gap-2.5 shadow-xs transition-all">
+                    <svg className="w-4 h-4 text-[#00ff66]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 9l3 3m0 0l-3 3m3-3h-11a2 2 0 012-2V5a2 2 0 012-2h11" />
                     </svg>
                     Contact me
@@ -338,9 +338,9 @@ function App() {
             </ScrollReveal>
           </div>
 
-          <div className="absolute bottom-8 md:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 w-full">
-            <span className="font-body text-xs tracking-widest uppercase text-zinc-400 dark:text-zinc-500">SCROLL TO EXPLORE</span>
-            <svg className="w-5 h-5 text-zinc-400 animate-bounce-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <div className="absolute bottom-8 md:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 w-full z-10">
+            <span className="font-body text-xs tracking-widest uppercase text-zinc-400/80">SCROLL TO EXPLORE</span>
+            <svg className="w-5 h-5 text-zinc-400/80 animate-bounce-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
             </svg>
           </div>
@@ -353,103 +353,8 @@ function App() {
         {/* Services Section */}
         <ServicesSection />
 
-        {/* Tech Stack Carousel */}
-        <section id="tech-stack" className="w-full py-16 md:py-20 px-10 md:px-20">
-          <div className="max-w-[1600px] mx-auto">
-            <div className="max-w-[1600px] mx-auto mb-10">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#10b981] mb-3">
-                TECH STACK
-              </p>
-              <h2 className="font-display uppercase tracking-tight text-3xl md:text-4xl lg:text-5xl text-zinc-950 leading-[0.95] dark:text-zinc-100">
-                MY TOOLSET
-              </h2>
-            </div>
-            <div className="max-w-[1600px] mx-auto overflow-hidden relative pt-4">
-              <div className="absolute inset-0 pointer-events-none" style={{
-                maskImage: 'linear-gradient(to right, transparent, black 18%, black 82%, transparent)',
-                WebkitMaskImage: 'linear-gradient(to right, transparent, black 18%, black 82%, transparent)'
-              }} />
-              <div className="flex w-max items-center gap-12 animate-marquee" style={{ animationDuration: '20s' }}>
-                <div className="flex items-center gap-12 shrink-0">
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
-                    </svg>
-                    React
-                  </span>
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
-                    </svg>
-                    Tailwind CSS
-                  </span>
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
-                    </svg>
-                    TypeScript
-                  </span>
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
-                    </svg>
-                    Next.js
-                  </span>
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
-                    </svg>
-                    Figma
-                  </span>
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
-                    </svg>
-                    Framer
-                  </span>
-                </div>
-                <div className="flex items-center gap-12 shrink-0">
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
-                    </svg>
-                    React
-                  </span>
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
-                    </svg>
-                    Tailwind CSS
-                  </span>
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
-                    </svg>
-                    TypeScript
-                  </span>
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
-                    </svg>
-                    Next.js
-                  </span>
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
-                    </svg>
-                    Figma
-                  </span>
-                  <span className="flex items-center gap-2 text-zinc-400 font-semibold text-base tracking-tight select-none shrink-0 whitespace-nowrap dark:text-zinc-500">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 2L2 7l10 5 10-5L12 2zm0 18l-10-5 10-5 10 5L12 20z" />
-                    </svg>
-                    Framer
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Tech Stack Section */}
+        <TechStackSection />
 
         {/* About Section */}
         <AboutSection />
@@ -539,6 +444,7 @@ function App() {
 }
 
 export default App
+
 
 
 

@@ -14,14 +14,14 @@ import { useEffect, useState } from "react";
  */
 export default function useTheme() {
   const [isDark, setIsDark] = useState(() => {
-    if (typeof window === "undefined") return false;
+    if (typeof window === "undefined") return true;
 
     const saved = localStorage.getItem("devign-theme");
     if (saved !== null) {
       return saved === "dark";
     }
 
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    return true;
   });
 
   useEffect(() => {

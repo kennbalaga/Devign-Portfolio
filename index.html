@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -11,14 +11,10 @@
       (function () {
         try {
           var saved = localStorage.getItem("devign-theme");
-          var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var shouldBeDark = saved === "dark" || (!saved && systemDark);
+          var shouldBeDark = saved ? saved === "dark" : true;
           document.documentElement.classList.toggle("dark", shouldBeDark);
         } catch (e) {
-          // localStorage may be blocked; fall back to system preference.
-          if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-            document.documentElement.classList.add("dark");
-          }
+          document.documentElement.classList.add("dark");
         }
       })();
     </script>
@@ -32,8 +28,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #18181b;
-        background: #f4f4f1;
+        color: #fafafa;
+        background: #050505;
         font-family: "Space Grotesk", system-ui, sans-serif;
       }
       #preloader .preloader-label {
@@ -42,7 +38,7 @@
         font-size: 11px;
         text-transform: uppercase;
         letter-spacing: 0.1em;
-        color: #71717a;
+        color: #a1a1aa;
       }
       #preloader .preloader-center {
         position: absolute;
@@ -56,35 +52,20 @@
         height: 3px;
         margin-bottom: 8px;
         overflow: hidden;
-        background: #d4d4d0;
+        background: #1f2937;
         border-radius: 999px;
       }
       #preloader-bar {
         width: 0%;
         height: 100%;
-        background: #10b981;
-        box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+        background: #3b82f6;
+        box-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
         transition: width 0.2s ease-out;
       }
       #preloader-pct {
         margin: 0;
         font-size: 13px;
         font-weight: 600;
-        color: #18181b;
-      }
-
-      /* Keep the pre-React preloader in sync with the active theme. */
-      html.dark #preloader {
-        color: #fafafa;
-        background: #18181b;
-      }
-      html.dark #preloader .preloader-label {
-        color: #a1a1aa;
-      }
-      html.dark #preloader #preloader-track {
-        background: #3f3f46;
-      }
-      html.dark #preloader #preloader-pct {
         color: #fafafa;
       }
     </style>
@@ -122,3 +103,6 @@
     </script>
   </body>
 </html>
+
+
+
