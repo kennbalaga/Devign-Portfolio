@@ -36,8 +36,8 @@ const services = [
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="w-full py-16 md:py-20 px-6">
-      <div className="max-w-[1128px] mx-auto">
+    <section id="services" className="w-full py-16 md:py-20 px-10 md:px-20">
+      <div className="max-w-[1600px] mx-auto">
         {/* Section Header */}
         <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="flex flex-col gap-1 leading-none">
@@ -79,18 +79,18 @@ export default function ServicesSection() {
                     }}
                   />
 
-                  {/* Bottom Gradient Scrim — for text legibility (consistent, no hover pop) */}
+                  {/* Bottom Gradient Scrim â€” for text legibility (consistent, no hover pop) */}
                   <div
                     className="absolute inset-0 rounded-2xl bg-gradient-to-t from-black/80 via-black/35 to-transparent transition-all duration-500 pointer-events-none dark:from-zinc-900/90 dark:via-zinc-900/50"
                   />
 
-                  {/* Content Wrapper — pinned to bottom */}
+                  {/* Content Wrapper â€” pinned to bottom */}
                   <div className="relative z-10 w-full flex flex-col justify-end transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
                     {/* Top Header Row */}
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex flex-col">
                         <span className="text-xs font-medium text-white/80 tracking-tight mb-2 block">
-                          {service.number} · {service.category}
+                          {service.number} Â· {service.category}
                         </span>
                         <h3 className="text-2xl md:text-3xl font-bold text-white leading-tight tracking-tight dark:text-zinc-100">
                           {service.title}
@@ -104,7 +104,7 @@ export default function ServicesSection() {
                       </button>
                     </div>
 
-                    {/* Accordion Reveal — Grid Row Transition */}
+                    {/* Accordion Reveal â€” Grid Row Transition */}
                     <div
                       className="grid grid-rows-[0fr] opacity-0 group-hover:grid-rows-[1fr] group-hover:opacity-100 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                     >
@@ -129,3 +129,8 @@ export default function ServicesSection() {
     </section>
   );
 }
+
+
+
+
+

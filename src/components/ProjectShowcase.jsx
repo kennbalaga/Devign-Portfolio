@@ -12,8 +12,8 @@ export default function ProjectShowcase() {
   const closeProject = useCallback(() => setActiveProject(null), []);
 
   return (
-    <section id="projects" className="w-full py-16 md:py-20 px-6">
-      <div className="max-w-[1128px] mx-auto">
+    <section id="projects" className="w-full py-16 md:py-20 px-10 md:px-20">
+      <div className="max-w-[1600px] mx-auto">
         {/* Section Header */}
         <div className="mb-12">
           <ScrollReveal delay={200}>
@@ -56,12 +56,12 @@ export default function ProjectShowcase() {
                 }}
                 className="group relative flex w-full cursor-pointer flex-col items-start rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4f4f1] dark:focus-visible:ring-offset-zinc-900"
               >
-                {/* Part A — Figma Artboard Frame Label */}
+                {/* Part A â€” Figma Artboard Frame Label */}
                 <p className="font-mono text-xs md:text-sm text-zinc-500 tracking-tight select-none mb-2.5 dark:text-zinc-400">
                   {project.frameLabel}
                 </p>
 
-                {/* Part B — Project Preview Card with FigmaBoundingBox Hover */}
+                {/* Part B â€” Project Preview Card with FigmaBoundingBox Hover */}
                 <FigmaBoundingBox className="w-full">
                   <div className="w-full aspect-[16/10] overflow-hidden rounded-lg transition-transform duration-300">
                     <img
@@ -76,7 +76,7 @@ export default function ProjectShowcase() {
                   </div>
                 </FigmaBoundingBox>
 
-                {/* Part C — Metadata, Title & Summary */}
+                {/* Part C â€” Metadata, Title & Summary */}
                 <div className="mt-5 flex flex-col items-start text-left">
                   <p className="font-mono text-xs md:text-[13px] text-zinc-500 mb-2 dark:text-zinc-400">
                     {project.metadata}
@@ -110,3 +110,8 @@ export default function ProjectShowcase() {
     </section>
   );
 }
+
+
+
+
+

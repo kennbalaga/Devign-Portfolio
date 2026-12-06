@@ -9,8 +9,8 @@ export default function AboutSection() {
   const [isHoveringStory, setIsHoveringStory] = useState(false);
 
   return (
-    <section id="about" className="w-full py-16 md:py-20 px-6">
-      <div className="max-w-[1128px] mx-auto">
+    <section id="about" className="w-full py-16 md:py-20 px-10 md:px-20">
+      <div className="max-w-[1600px] mx-auto">
         {/* Section Header */}
         <div className="text-right mb-12">
           <ScrollReveal delay={200}>
@@ -178,3 +178,7 @@ export default function AboutSection() {
     </section>
   );
 }
+
+
+
+
