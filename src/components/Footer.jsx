@@ -68,7 +68,7 @@ export default function Footer() {
         {/* Bottom Tier — Copyright, Secondary Links & Back to Top */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
           <div className="text-zinc-950">
-            © 2026 DEVIGN. All rights reserved.
+            © {new Date().getFullYear()} {import.meta.env.VITE_SITE_NAME ?? "DEVIGN"}. All rights reserved.
           </div>
           <div className="flex items-center gap-6">
             <div className="hidden sm:flex items-center gap-6 text-sm font-medium text-zinc-600">

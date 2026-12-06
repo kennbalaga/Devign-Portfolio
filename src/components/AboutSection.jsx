@@ -111,7 +111,7 @@ export default function AboutSection() {
                       EMAIL :
                     </span>
                     <a
-                      href="mailto:kennbalaga@gmail.com"
+                      href={`mailto:${import.meta.env.VITE_CONTACT_EMAIL ?? "kennbalaga@gmail.com"}`}
                       className="font-body text-sm md:text-base text-zinc-600 hover:text-black transition-colors"
                     >
                       kennbalaga@gmail.com

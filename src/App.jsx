@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import useLenis from "./hooks/useLenis";
 import ServicesSection from "./components/ServicesSection";
 import ProjectShowcase from "./components/ProjectShowcase";
@@ -14,7 +14,13 @@ import LoadingScreen from "./components/LoadingScreen";
 function App() {
   useLenis();
   const [view, setView] = useState("home");
-  const [status, setStatus] = useState("loading");
+  const [status, setStatus] = useState(
+    import.meta.env.VITE_SHOW_PRELOADER !== "false" ? "loading" : "ready"
+  );
+
+  useEffect(() => {
+    document.title = import.meta.env.VITE_SITE_TITLE ?? "DEVIGN Portfolio";
+  }, []);
 
   const goProjects = () => setView("projects");
   const goHome = () => setView("home");
@@ -25,7 +31,7 @@ function App() {
     <div className="relative min-h-screen w-full overflow-x-hidden">
       {/* Canvas Background is set via CSS on body */}
       
-      {status === "loading" ? (
+      {status === "loading" && import.meta.env.VITE_SHOW_PRELOADER !== "false" ? (
         <LoadingScreen onComplete={handleLoadingComplete} />
       ) : (
         view === "projects" ? (
@@ -39,7 +45,7 @@ function App() {
               <a href="#" className="flex items-center gap-2.5 select-none" aria-label="DEVINE Portfolio">
                 {/* Breadcrumb Typography */}
                 <div className="flex items-center gap-1.5 text-sm tracking-tight">
-                  <span className="font-semibold text-zinc-950">DEVIGN</span>
+                  <span className="font-semibold text-zinc-950">{import.meta.env.VITE_SITE_NAME ?? "DEVIGN"}</span>
                   <span className="text-zinc-400 font-normal">/</span>
                   <span className="text-zinc-400 font-normal">Portfolio</span>
                 </div>
@@ -68,7 +74,7 @@ function App() {
               </a>
             </div>
           </header>
-          <FigmaRulers />
+          {import.meta.env.VITE_SHOW_FIGMA_RULERS !== "false" && <FigmaRulers />}
 
           {/* Main Content */}
           <div className="pl-6 pt-20">
@@ -379,7 +385,10 @@ function App() {
               </p>
             </ScrollReveal>
             <ScrollReveal delay={800}>
-              <a href="mailto:hello@devign.io" className="inline-flex items-center gap-2 text-sm font-medium text-zinc-500 hover:text-black transition-colors duration-200">
+              <a
+                href={`mailto:${import.meta.env.VITE_CONTACT_EMAIL ?? "hello@devign.io"}`}
+                className="inline-flex items-center gap-2 text-sm font-medium text-zinc-500 hover:text-black transition-colors duration-200"
+              >
                 hello@devign.io
                 <svg className="w-4 h-4 transition-transform duration-200 hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 9l3 3m0 0l-3-3m3-3h-11a2 2 0 01-2-2V5a2 2 0 012-2h11" />
