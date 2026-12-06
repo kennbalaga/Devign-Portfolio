@@ -3,6 +3,7 @@
 import { useState } from "react";
 import ScrollReveal from "./ScrollReveal";
 import FigmaBoundingBox from "./FigmaBoundingBox";
+import { contactEmail } from "../config";
 
 export default function AboutSection() {
   const [isHoveringStory, setIsHoveringStory] = useState(false);
@@ -18,7 +19,7 @@ export default function AboutSection() {
             </p>
           </ScrollReveal>
           <ScrollReveal delay={300}>
-            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[0.95] text-zinc-950">
+            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[0.95] text-zinc-950 dark:text-zinc-100">
               ABOUT ME
             </h2>
           </ScrollReveal>
@@ -35,7 +36,7 @@ export default function AboutSection() {
                   className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"
                   aria-hidden="true"
                 />
-                <span className="text-xs md:text-sm font-medium tracking-wider uppercase text-zinc-950">
+                <span className="text-xs md:text-sm font-medium tracking-wider uppercase text-zinc-950 dark:text-zinc-100">
                   AVAILABLE FOR WORK
                 </span>
               </div>
@@ -86,7 +87,7 @@ export default function AboutSection() {
 
         {/* Contact & Socials Bar */}
         <ScrollReveal delay={800}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-12 border-t border-zinc-200 mt-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-12 border-t border-zinc-200 mt-12 dark:border-zinc-700">
             {/* Left Column: Contact Details */}
             <div className="lg:col-span-5">
               <div className="flex flex-col sm:flex-row gap-8 sm:gap-12">
@@ -109,10 +110,10 @@ export default function AboutSection() {
                     EMAIL :
                   </span>
                   <a
-                    href={`mailto:${import.meta.env.VITE_CONTACT_EMAIL ?? "kennbalaga@gmail.com"}`}
+                    href={`mailto:${contactEmail}`}
                     className="font-body text-sm md:text-base text-zinc-600 hover:text-black transition-colors dark:text-zinc-300 dark:hover:text-white"
                   >
-                    kennbalaga@gmail.com
+                    {contactEmail}
                   </a>
                 </div>
               </div>

@@ -107,7 +107,7 @@ export default function TestimonialsSection() {
             </p>
           </ScrollReveal>
           <ScrollReveal delay={300}>
-            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[0.95] text-zinc-950 mb-4">
+            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[0.95] text-zinc-950 mb-4 dark:text-zinc-100">
               WHAT MY CLIENTS SAY
             </h2>
           </ScrollReveal>

@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/*
+ * Tailwind v4 no longer auto-loads tailwind.config.js, so the `darkMode: "class"`
+ * setting there is ignored. Declare the class-based dark variant explicitly;
+ * otherwise dark:* utilities compile to `@media (prefers-color-scheme: dark)`
+ * and the theme toggle cannot control them.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-display: "Anton", system-ui, sans-serif;
   --font-body: "Space Grotesk", system-ui, sans-serif;

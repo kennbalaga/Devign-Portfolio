@@ -47,10 +47,10 @@ export default function ServicesSection() {
               </p>
             </ScrollReveal>
             <ScrollReveal delay={300}>
-              <h2 className="font-display uppercase tracking-tight text-3xl md:text-4xl lg:text-5xl text-zinc-950 leading-[0.95]">
+              <h2 className="font-display uppercase tracking-tight text-3xl md:text-4xl lg:text-5xl text-zinc-950 leading-[0.95] dark:text-zinc-100">
                 CRAFTED INTERFACES.
               </h2>
-              <h3 className="font-display uppercase tracking-tight text-3xl md:text-4xl lg:text-5xl text-zinc-950 leading-[0.95]">
+              <h3 className="font-display uppercase tracking-tight text-3xl md:text-4xl lg:text-5xl text-zinc-950 leading-[0.95] dark:text-zinc-100">
                 BUILT FOR IMPACT.
               </h3>
             </ScrollReveal>

@@ -1,6 +1,9 @@
 "use client";
 
 import FigmaBoundingBox from "./FigmaBoundingBox";
+import { siteName } from "../config";
+
+const currentYear = new Date().getFullYear();
 
 const footerLinks = [
   {
@@ -28,7 +31,7 @@ export default function Footer() {
     <footer className="w-full bg-transparent text-zinc-950 pt-16 pb-12 px-6 md:px-12 relative z-40 select-none dark:text-zinc-100">
       <div className="max-w-6xl mx-auto flex flex-col">
         {/* Top Tier — 4-Column Navigation Link Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 pb-14 border-b border-zinc-200/80">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 pb-14 border-b border-zinc-200/80 dark:border-zinc-800">
           {footerLinks.map((column) => (
             <div key={column.header}>
               <span className="text-[11px] font-mono uppercase tracking-[0.15em] text-zinc-500 mb-5 block dark:text-zinc-400">
@@ -50,10 +53,10 @@ export default function Footer() {
         </div>
 
         {/* Middle Tier — Giant Edge-to-Edge Brand Wordmark */}
-        <div className="py-10 md:py-14 border-b border-zinc-200/80 w-full overflow-hidden flex items-center justify-center">
+        <div className="py-10 md:py-14 border-b border-zinc-200/80 w-full overflow-hidden flex items-center justify-center dark:border-zinc-800">
           <FigmaBoundingBox className="px-8 py-4">
             <span
-              className="font-display tracking-tight text-zinc-950 leading-[0.85] select-none inline-block group-hover:scale-105 transition-transform duration-500 ease-out"
+              className="font-display tracking-tight text-zinc-950 leading-[0.85] select-none inline-block group-hover:scale-105 transition-transform duration-500 ease-out dark:text-zinc-100"
               style={{
                 fontSize: 'clamp(8.5rem, 15vw, 24rem)',
                 lineHeight: 0.85,
@@ -68,7 +71,7 @@ export default function Footer() {
         {/* Bottom Tier — Copyright, Secondary Links & Back to Top */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
           <div className="text-zinc-950 dark:text-zinc-100">
-            © {new Date().getFullYear()} {import.meta.env.VITE_SITE_NAME ?? "DEVIGN"}. All rights reserved.
+            © {currentYear} {siteName}. All rights reserved.
           </div>
           <div className="flex items-center gap-6">
             <div className="hidden sm:flex items-center gap-6 text-sm font-medium text-zinc-600 dark:text-zinc-300">

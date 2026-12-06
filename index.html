@@ -5,42 +5,116 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DEVIGN Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="preloader" style="position:fixed;inset:0;z-index:60;background:#f4f4f1;display:flex;align-items:center;justify-content:center;color:#18181b;font-family:'Space Grotesk',system-ui,sans-serif;">
-      <p style="position:absolute;top:45%;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:#71717a">PREPARING PORTFOLIO</p>
-      <div style="position:absolute;top:50%;left:50%;transform:translateX(-50%);width:280px;text-align:center">
-        <div style="height:3px;background:#d4d4d0;border-radius:999px;overflow:hidden;margin-bottom:8px"><div id="preloader-bar" style="width:0%;height:100%;background:#10b981;box-shadow:0 0 12px rgba(16,185,129,0.5);transition:width 0.2s ease-out"></div></div>
-        <p id="preloader-pct" style="margin:0;font-size:13px;font-weight:600;color:#18181b">0%</p>
-      </div>
-    </div>
-    <div id="root"></div>
+
     <script>
-      // Set theme class before React hydrates to prevent flash of wrong theme
+      // Set theme class before first paint to prevent a flash of the wrong theme.
       (function () {
         try {
           var saved = localStorage.getItem("devign-theme");
           var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
           var shouldBeDark = saved === "dark" || (!saved && systemDark);
-          if (shouldBeDark) {
-            document.documentElement.classList.add("dark");
-          } else {
-            document.documentElement.classList.remove("dark");
-          }
+          document.documentElement.classList.toggle("dark", shouldBeDark);
         } catch (e) {
-          // localStorage may be blocked; fall back to system preference
+          // localStorage may be blocked; fall back to system preference.
           if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
             document.documentElement.classList.add("dark");
           }
         }
       })();
     </script>
+
+    <style>
+      /* Pre-React preloader (kept here so it paints before the bundle loads). */
+      #preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #18181b;
+        background: #f4f4f1;
+        font-family: "Space Grotesk", system-ui, sans-serif;
+      }
+      #preloader .preloader-label {
+        position: absolute;
+        top: 45%;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #71717a;
+      }
+      #preloader .preloader-center {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 280px;
+        text-align: center;
+        transform: translateX(-50%);
+      }
+      #preloader-track {
+        height: 3px;
+        margin-bottom: 8px;
+        overflow: hidden;
+        background: #d4d4d0;
+        border-radius: 999px;
+      }
+      #preloader-bar {
+        width: 0%;
+        height: 100%;
+        background: #10b981;
+        box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+        transition: width 0.2s ease-out;
+      }
+      #preloader-pct {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: #18181b;
+      }
+
+      /* Keep the pre-React preloader in sync with the active theme. */
+      html.dark #preloader {
+        color: #fafafa;
+        background: #18181b;
+      }
+      html.dark #preloader .preloader-label {
+        color: #a1a1aa;
+      }
+      html.dark #preloader #preloader-track {
+        background: #3f3f46;
+      }
+      html.dark #preloader #preloader-pct {
+        color: #fafafa;
+      }
+    </style>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="preloader" aria-label="Loading portfolio">
+      <p class="preloader-label">PREPARING PORTFOLIO</p>
+      <div class="preloader-center">
+        <div id="preloader-track"><div id="preloader-bar"></div></div>
+        <p id="preloader-pct">0%</p>
+      </div>
+    </div>
+
+    <script>
+      // The build replaces the env token below. When the preloader is disabled,
+      // remove the HTML fallback immediately instead of waiting for 3s.
+      if ("%VITE_SHOW_PRELOADER%" === "false") {
+        var preloaderEl = document.getElementById("preloader");
+        if (preloaderEl) preloaderEl.remove();
+      }
+    </script>
+
+    <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
     <script>
-      // Fallback: remove preloader if React never mounts
+      // Fallback: remove preloader if React never mounts.
       setTimeout(() => {
         const el = document.getElementById("preloader");
         if (el) el.remove();

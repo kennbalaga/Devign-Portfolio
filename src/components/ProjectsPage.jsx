@@ -1,137 +1,104 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import FigmaBoundingBox from "./FigmaBoundingBox";
-import FigmaRulers from "./FigmaRulers";
-
-const projects = [
-  {
-    id: 1,
-    frameLabel: "FitHub — 1440",
-    metadata: "FitHub · Web App · 2026",
-    title: "Peer-to-peer gym booking",
-    description:
-      "A seamless booking interface connecting local fitness centers with everyday athletes.",
-    image: "https://picsum.photos/seed/fithub/800/500.jpg",
-  },
-  {
-    id: 2,
-    frameLabel: "Clazo — Mobile",
-    metadata: "Clazo · Social Platform · 2026",
-    title: "Course-based social network",
-    description:
-      "An interactive academic community platform designed for real-time student collaboration.",
-    image: "https://picsum.photos/seed/clazo/800/500.jpg",
-  },
-  {
-    id: 3,
-    frameLabel: "Workforce-Analytics — 1440",
-    metadata: "HRMS Portal · Dashboard UI · 2026",
-    title: "Workforce & attendance analytics",
-    description:
-      "A unified dashboard turning complex attendance logs into clear, actionable visual insights.",
-    image: "https://picsum.photos/seed/workforce/800/500.jpg",
-  },
-  {
-    id: 4,
-    frameLabel: "Unmark-Studio — 1440",
-    metadata: "Unmark · Brand & Web · 2025",
-    title: "Minimalist brand identity system",
-    description:
-      "A stripped-back visual language and web experience built for maximum clarity.",
-    image: "https://picsum.photos/seed/unmark-studio/800/500.jpg",
-  },
-];
+import ProjectDialog from "./ProjectDialog";
+import { projects } from "../data/projects";
+import { siteName } from "../config";
 
 export default function ProjectsPage({ onBack, onProjects }) {
-  const [isVisible, setIsVisible] = useState(false);
+  const [activeProject, setActiveProject] = useState(null);
+  const closeProject = useCallback(() => setActiveProject(null), []);
 
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
+  const goToSection = (event, section) => {
+    event.preventDefault();
+    onBack(section);
+  };
 
   return (
     <div className="min-h-screen w-full bg-[#f4f4f1] bg-[radial-gradient(#d4d4d0_1px,transparent_1px)] [background-size:16px_16px] dark:bg-zinc-900 dark:bg-[radial-gradient(#1a1a1a_1px,transparent_1px)]">
       {/* Top Navigation - Fixed */}
-      <header className="fixed top-0 left-0 right-0 h-20 z-50 bg-[#f4f4f1]/90 backdrop-blur-md border-b border-zinc-200/80">
-        <div className="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
+      <header className="fixed top-0 left-0 right-0 h-20 z-50 bg-[#f4f4f1]/60 backdrop-blur-md dark:bg-zinc-900/60">
+        <div className="max-w-5xl mx-auto px-6 h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
           {/* Figma-style breadcrumb brand - returns home */}
           <a
             href="#"
             onClick={onBack}
-            className="flex items-center gap-2.5 select-none cursor-pointer" aria-label="Back to Portfolio"
+            className="flex items-center gap-2.5 select-none cursor-pointer justify-self-start" aria-label="Back to Portfolio"
           >
             <div className="flex items-center gap-1.5 text-sm tracking-tight">
-              <span className="font-semibold text-zinc-950">DEVIGN</span>
-              <span className="text-zinc-400 font-normal">/</span>
-              <span className="text-zinc-400 font-normal">Portfolio</span>
+              <span className="font-semibold text-zinc-950 dark:text-zinc-100">{siteName}</span>
+              <span className="text-zinc-400 font-normal dark:text-zinc-500">/</span>
+              <span className="text-zinc-400 font-normal dark:text-zinc-500">Portfolio</span>
             </div>
           </a>
 
           {/* Center - Navigation Links */}
-          <nav className="hidden md:flex items-center gap-7" aria-label="Main navigation">
+          <nav className="hidden md:flex items-center justify-center gap-7 justify-self-center" aria-label="Main navigation">
             <a
               href="#"
               onClick={onProjects}
-              className="text-[15px] font-normal text-zinc-900 hover:text-zinc-500 transition-colors cursor-pointer"
+              className="text-[15px] font-normal text-zinc-900 hover:text-zinc-500 transition-colors cursor-pointer dark:text-zinc-100 dark:hover:text-zinc-300"
             >
               Projects
             </a>
-            <a href="#services" className="text-[15px] font-normal text-zinc-900 hover:text-zinc-500 transition-colors cursor-pointer">
+            <a
+              href="#services"
+              onClick={(event) => goToSection(event, "#services")}
+              className="text-[15px] font-normal text-zinc-900 hover:text-zinc-500 transition-colors cursor-pointer dark:text-zinc-100 dark:hover:text-zinc-300"
+            >
               Services
             </a>
-            <a href="#about" className="text-[15px] font-normal text-zinc-900 hover:text-zinc-500 transition-colors cursor-pointer">
+            <a
+              href="#about"
+              onClick={(event) => goToSection(event, "#about")}
+              className="text-[15px] font-normal text-zinc-900 hover:text-zinc-500 transition-colors cursor-pointer dark:text-zinc-100 dark:hover:text-zinc-300"
+            >
               About me
             </a>
-            <a href="#testimonials" className="text-[15px] font-normal text-zinc-900 hover:text-zinc-500 transition-colors cursor-pointer">
+            <a
+              href="#testimonials"
+              onClick={(event) => goToSection(event, "#testimonials")}
+              className="text-[15px] font-normal text-zinc-900 hover:text-zinc-500 transition-colors cursor-pointer dark:text-zinc-100 dark:hover:text-zinc-300"
+            >
               Testimonials
             </a>
           </nav>
-
-          {/* Right Side - CTA Button */}
-          <FigmaBoundingBox className="overflow-visible">
-            <a href="#contact" className="bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-200/90 px-5 py-3 rounded-xl font-medium text-sm inline-flex items-center gap-2.5 shadow-xs transition-all">
-              <svg className="w-4 h-4 text-[#10b981]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 9l3 3m0 0l-3 3m3-3h-11a2 2 0 012-2V5a2 2 0 012-2h11" />
-              </svg>
-              Contact me
-            </a>
-          </FigmaBoundingBox>
         </div>
       </header>
-      <FigmaRulers />
 
       <div className="max-w-5xl mx-auto px-6 pt-32 py-16">
         {/* Top Figma Frame Breadcrumb */}
-        <div className={`flex items-center gap-2 font-mono text-xs md:text-sm uppercase mb-6 ${isVisible ? "animate-fade-in" : "opacity-0"}`}>
+        <div className="flex items-center gap-2 font-mono text-xs md:text-sm uppercase mb-6 animate-fade-in">
           <span
-            className="text-zinc-400 hover:text-zinc-900 cursor-pointer transition-colors"
+            className="text-zinc-400 hover:text-zinc-900 cursor-pointer transition-colors dark:text-zinc-500 dark:hover:text-zinc-100"
             onClick={onBack}
           >
             Portfolio
           </span>
-          <span className="text-zinc-300">/</span>
+          <span className="text-zinc-300 dark:text-zinc-600">/</span>
           <span className="text-[#10b981] font-medium">Work</span>
         </div>
 
         {/* "Selected work" Hero Heading (green Figma frame + pill badge) */}
-        <div className={`${isVisible ? "animate-fade-in" : "opacity-0"}`}>
+        <div className="animate-fade-in">
           <FigmaBoundingBox color="green" dimensions="Text · Geist Semibold">
-            <h1 className="font-display uppercase text-zinc-950 tracking-tight leading-[0.92] select-none text-6xl sm:text-7xl md:text-[88px]">
+            <h1 className="font-display uppercase text-zinc-950 tracking-tight leading-[0.92] select-none text-6xl sm:text-7xl md:text-[88px] dark:text-zinc-100">
               Selected work
             </h1>
           </FigmaBoundingBox>
         </div>
 
         {/* Two-Column Intro & Metadata Bar */}
-        <div className={`grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mt-12 pb-16 ${isVisible ? "animate-fade-in" : "opacity-0"}`}>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mt-12 pb-16 animate-fade-in">
           <div className="lg:col-span-6">
-            <p className="text-lg md:text-[22px] text-zinc-900 leading-snug tracking-tight font-normal max-w-lg">
-              Four featured builds, from fitness booking to workforce analytics. Each project is laid out like the file it came from: the architecture, the interface, the execution, and how it performs.
+            <p className="text-lg md:text-[22px] text-zinc-900 leading-snug tracking-tight font-normal max-w-lg dark:text-zinc-100">
+              {projects.length} featured builds, from fitness booking to workforce analytics. Each project is laid out like the file it came from: the architecture, the interface, the execution, and how it performs.
             </p>
           </div>
-          <div className="lg:col-span-6 border-t border-zinc-300/90 pt-4 grid grid-cols-3 gap-4 font-mono text-xs uppercase tracking-wider text-zinc-600">
-            <span>4 PROJECTS</span>
+          <div className="lg:col-span-6 border-t border-zinc-300/90 pt-4 grid grid-cols-3 gap-4 font-mono text-xs uppercase tracking-wider text-zinc-600 dark:border-zinc-700 dark:text-zinc-400">
+            <span>{projects.length} PROJECTS</span>
             <span>2025 – 2026</span>
             <span>WEB APPS, SOCIAL, HRMS, BRANDING</span>
           </div>
@@ -140,9 +107,23 @@ export default function ProjectsPage({ onBack, onProjects }) {
         {/* 2x2 Project Showcase Grid */}
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16 items-start">
           {projects.map((project, index) => (
-            <div key={project.id} className={`flex flex-col items-start text-left group ${isVisible ? "animate-fade-in" : "opacity-0"}`}>
+            <article
+              key={project.id}
+              role="button"
+              tabIndex={0}
+              aria-label={`Open ${project.title} project overview`}
+              aria-haspopup="dialog"
+              onClick={() => setActiveProject({ project, index })}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  setActiveProject({ project, index });
+                }
+              }}
+              className="group relative flex cursor-pointer flex-col items-start rounded-lg text-left animate-fade-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-4 focus-visible:ring-offset-[#f4f4f1] dark:focus-visible:ring-offset-zinc-900"
+            >
               {/* Part A — Top Figma Artboard Frame Label */}
-              <p className="font-mono text-xs text-zinc-500 mb-2.5">
+              <p className="font-mono text-xs text-zinc-500 mb-2.5 dark:text-zinc-400">
                 {project.frameLabel}
               </p>
 
@@ -163,20 +144,34 @@ export default function ProjectsPage({ onBack, onProjects }) {
 
               {/* Part C — Metadata, Title & Summary */}
               <div className="mt-4 flex flex-col items-start text-left">
-                <p className="font-mono text-xs text-zinc-500 mb-1.5">
+                <p className="font-mono text-xs text-zinc-500 mb-1.5 dark:text-zinc-400">
                   {project.metadata}
                 </p>
-                <h3 className="text-xl md:text-2xl font-bold text-zinc-950 tracking-tight mb-1.5">
+                <h3 className="text-xl md:text-2xl font-bold text-zinc-950 tracking-tight mb-1.5 dark:text-zinc-100">
                   {project.title}
                 </h3>
-                <p className="text-sm md:text-base text-zinc-500 leading-relaxed">
+                <p className="text-sm md:text-base text-zinc-500 leading-relaxed dark:text-zinc-400">
                   {project.description}
                 </p>
+                <span className="mt-3 inline-flex -translate-x-1 items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.15em] text-zinc-500 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 dark:text-zinc-400">
+                  Open overview
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </span>
               </div>
-            </div>
+
+            </article>
           ))}
         </div>
       </div>
+
+      {activeProject && (
+        <ProjectDialog
+          project={activeProject.project}
+          index={activeProject.index}
+          total={projects.length}
+          onClose={closeProject}
+        />
+      )}
     </div>
   );
 }

@@ -3,6 +3,13 @@
 import { useEffect } from "react";
 import Lenis from "@studio-freight/lenis";
 
+// Shared instance so overlays (e.g. the project dialog) can pause scrolling.
+let lenisInstance = null;
+
+export function getLenis() {
+  return lenisInstance;
+}
+
 /**
  * Initializes Lenis smooth scroll on the window.
  *
@@ -19,16 +26,21 @@ export default function useLenis() {
       touchMultiplier: 2,
     });
 
+    lenisInstance = lenis;
+
+    let rafId;
+
     function raf(time) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
 
-    const rafId = requestAnimationFrame(raf);
+    rafId = requestAnimationFrame(raf);
 
     return () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
+      if (lenisInstance === lenis) lenisInstance = null;
     };
   }, []);
 }

@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import useLenis from "./hooks/useLenis";
+import { useState, useEffect, useRef } from "react";
+import useLenis, { getLenis } from "./hooks/useLenis";
 import useTheme from "./hooks/useTheme";
 import ServicesSection from "./components/ServicesSection";
 import ProjectShowcase from "./components/ProjectShowcase";
@@ -8,10 +8,10 @@ import TestimonialsSection from "./components/TestimonialsSection";
 import Footer from "./components/Footer";
 import ScrollReveal from "./components/ScrollReveal";
 import FigmaBoundingBox from "./components/FigmaBoundingBox";
-import FigmaRulers from "./components/FigmaRulers";
 import ProjectsPage from "./components/ProjectsPage";
 import LoadingScreen from "./components/LoadingScreen";
 import ThemeToggle from "./components/ThemeToggle";
+import { siteName, siteTitle, contactEmail } from "./config";
 
 function App() {
   useLenis();
@@ -20,13 +20,37 @@ function App() {
   const [status, setStatus] = useState(
     import.meta.env.VITE_SHOW_PRELOADER !== "false" ? "loading" : "ready"
   );
+  const pendingSectionRef = useRef(null);
 
   useEffect(() => {
-    document.title = import.meta.env.VITE_SITE_TITLE ?? "DEVIGN Portfolio";
+    document.title = siteTitle;
   }, []);
 
+  useEffect(() => {
+    if (view !== "home" || !pendingSectionRef.current) return;
+
+    const target = pendingSectionRef.current;
+    pendingSectionRef.current = null;
+
+    const frame = requestAnimationFrame(() => {
+      const lenis = getLenis();
+      if (lenis) {
+        lenis.scrollTo(target, { offset: -80 });
+      } else {
+        document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [view]);
+
   const goProjects = () => setView("projects");
-  const goHome = () => setView("home");
+  const goHome = (target) => {
+    if (typeof target === "string") {
+      pendingSectionRef.current = target;
+    }
+    setView("home");
+  };
 
   const handleLoadingComplete = () => setStatus("ready");
 
@@ -42,20 +66,20 @@ function App() {
         ) : (
         <>
           {/* Top Navigation - Fixed */}
-          <header className="fixed top-0 left-0 right-0 h-20 z-50 bg-[#f4f4f1]/90 backdrop-blur-md border-b border-zinc-200/80 dark:bg-zinc-900/90 dark:border-zinc-700/80">
-            <div className="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
+          <header className="fixed top-0 left-0 right-0 h-20 z-50 bg-[#f4f4f1]/60 backdrop-blur-md dark:bg-zinc-900/60">
+            <div className="max-w-5xl mx-auto px-6 h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
               {/* Figma-style Breadcrumb Brand Logo - Far Left */}
-              <a href="#" className="flex items-center gap-2.5 select-none" aria-label="DEVINE Portfolio">
+              <a href="#" className="flex items-center gap-2.5 select-none justify-self-start" aria-label={`${siteName} Portfolio`}>
                 {/* Breadcrumb Typography */}
                 <div className="flex items-center gap-1.5 text-sm tracking-tight">
-                  <span className="font-semibold text-zinc-950 dark:text-zinc-100">{import.meta.env.VITE_SITE_NAME ?? "DEVIGN"}</span>
+                  <span className="font-semibold text-zinc-950 dark:text-zinc-100">{siteName}</span>
                   <span className="text-zinc-400 font-normal dark:text-zinc-500">/</span>
                   <span className="text-zinc-400 font-normal dark:text-zinc-500">Portfolio</span>
                 </div>
               </a>
 
               {/* Center - Navigation Links */}
-              <nav className="hidden md:flex items-center gap-7" aria-label="Main navigation">
+              <nav className="hidden md:flex items-center justify-center gap-7 justify-self-center" aria-label="Main navigation">
                 <a
                   href="#"
                   onClick={goProjects}
@@ -68,22 +92,15 @@ function App() {
                 <a href="#testimonials" className="text-[15px] font-normal text-zinc-900 hover:text-zinc-500 transition-colors dark:text-zinc-100 dark:hover:text-zinc-300">Testimonials</a>
               </nav>
 
-              {/* Right Side - CTA Button */}
-              <a href="#contact" className="bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-200/90 px-5 py-3 rounded-xl font-medium text-sm inline-flex items-center gap-2.5 shadow-xs transition-all dark:bg-zinc-900 dark:text-white dark:border-zinc-700 dark:hover:bg-zinc-800">
-                <svg className="w-4 h-4 text-sky-500 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 9l3 3m0 0l-3 3m3-3h-11a2 2 0 01-2-2V5a2 2 0 012-2h11" />
-                </svg>
-                Contact me
-              </a>
-
-              {/* Theme Toggle */}
-              <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
+              {/* Right Side - Theme Toggle */}
+              <div className="justify-self-end">
+                <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
+              </div>
             </div>
           </header>
-          {import.meta.env.VITE_SHOW_FIGMA_RULERS !== "false" && <FigmaRulers />}
 
           {/* Main Content */}
-          <div className="pl-6 pt-20">
+          <div className="pt-20">
         {/* Hero Section */}
         <main className="relative min-h-[calc(100vh-5rem)] w-full flex flex-col items-center justify-center px-6 py-16 md:py-24">
           <div className="flex flex-col items-center justify-center text-center w-full max-w-4xl mx-auto relative z-10">
@@ -217,14 +234,10 @@ function App() {
         </main>
 
         {/* Project Showcase */}
-        <section className="w-full py-16 md:py-20 px-6">
-          <ProjectShowcase />
-        </section>
+        <ProjectShowcase />
 
         {/* Services Section */}
-        <section className="w-full py-16 md:py-20 px-6">
-          <ServicesSection />
-        </section>
+        <ServicesSection />
 
         {/* Tech Stack Carousel */}
         <section id="tech-stack" className="w-full py-16 md:py-20 px-6">
@@ -233,7 +246,7 @@ function App() {
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#10b981] mb-3">
                 TECH STACK
               </p>
-              <h2 className="font-display uppercase tracking-tight text-3xl md:text-4xl lg:text-5xl text-zinc-950 leading-[0.95]">
+              <h2 className="font-display uppercase tracking-tight text-3xl md:text-4xl lg:text-5xl text-zinc-950 leading-[0.95] dark:text-zinc-100">
                 MY TOOLSET
               </h2>
             </div>
@@ -325,14 +338,10 @@ function App() {
         </section>
 
         {/* About Section */}
-        <section className="w-full py-16 md:py-20 px-6">
-          <AboutSection />
-        </section>
+        <AboutSection />
 
         {/* Testimonials Section */}
-        <section className="w-full py-16 md:py-20 px-6">
-          <TestimonialsSection />
-        </section>
+        <TestimonialsSection />
 
         {/* Skills Section */}
         <section id="skills" className="w-full py-16 md:py-20 px-6">
@@ -344,7 +353,7 @@ function App() {
                 </p>
               </ScrollReveal>
               <ScrollReveal delay={400}>
-                <h2 className="font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[0.95] text-zinc-950">
+                <h2 className="font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[0.95] text-zinc-950 dark:text-zinc-100">
                   SKILLS
                 </h2>
               </ScrollReveal>
@@ -361,8 +370,8 @@ function App() {
                 "Git / CI-CD"
               ].map((skill, index) => (
                 <ScrollReveal key={skill} delay={600 + index * 50}>
-                  <div className="p-6 bg-zinc-100 border border-zinc-200/80 hover:border-zinc-300 transition-colors rounded-2xl">
-                    <p className="font-body text-zinc-600">{skill}</p>
+                  <div className="p-6 bg-zinc-100 border border-zinc-200/80 hover:border-zinc-300 transition-colors rounded-2xl dark:bg-zinc-800 dark:border-zinc-700 dark:hover:border-zinc-600">
+                    <p className="font-body text-zinc-600 dark:text-zinc-300">{skill}</p>
                   </div>
                 </ScrollReveal>
               ))}
@@ -380,7 +389,7 @@ function App() {
                 </p>
               </ScrollReveal>
               <ScrollReveal delay={400}>
-                <h2 className="font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[0.95] text-zinc-950 mb-6">
+                <h2 className="font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[0.95] text-zinc-950 mb-6 dark:text-zinc-100">
                   CONTACT
                 </h2>
               </ScrollReveal>
@@ -391,10 +400,10 @@ function App() {
               </ScrollReveal>
               <ScrollReveal delay={800}>
                 <a
-                  href={`mailto:${import.meta.env.VITE_CONTACT_EMAIL ?? "hello@devign.io"}`}
-                  className="inline-flex items-center gap-2 text-sm font-medium text-zinc-500 hover:text-black transition-colors duration-200"
+                  href={`mailto:${contactEmail}`}
+                  className="inline-flex items-center gap-2 text-sm font-medium text-zinc-500 hover:text-black transition-colors duration-200 dark:text-zinc-400 dark:hover:text-white"
                 >
-                  hello@devign.io
+                  {contactEmail}
                   <svg className="w-4 h-4 transition-transform duration-200 hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 9l3 3m0 0l-3-3m3-3h-11a2 2 0 01-2-2V5a2 2 0 012-2h11" />
                   </svg>

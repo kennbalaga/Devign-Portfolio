@@ -19,6 +19,14 @@ jobs:
   lint-and-build:
     runs-on: ubuntu-latest
 
+    # .env is gitignored, so the Pages build must receive these values here.
+    # Keep them in sync with .env.example (and your local .env).
+    env:
+      VITE_SITE_NAME: "DEVIGN"
+      VITE_SITE_TITLE: "Kenn Balaga | Multidisciplinary Designer"
+      VITE_CONTACT_EMAIL: "hello@devign.io"
+      VITE_SHOW_PRELOADER: "true"
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
