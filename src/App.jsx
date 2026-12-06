@@ -48,9 +48,9 @@ function App() {
               <a href="#" className="flex items-center gap-2.5 select-none" aria-label="DEVINE Portfolio">
                 {/* Breadcrumb Typography */}
                 <div className="flex items-center gap-1.5 text-sm tracking-tight">
-                  <span className="font-semibold text-zinc-950">{import.meta.env.VITE_SITE_NAME ?? "DEVIGN"}</span>
-                  <span className="text-zinc-400 font-normal">/</span>
-                  <span className="text-zinc-400 font-normal">Portfolio</span>
+                  <span className="font-semibold text-zinc-950 dark:text-zinc-100">{import.meta.env.VITE_SITE_NAME ?? "DEVIGN"}</span>
+                  <span className="text-zinc-400 font-normal dark:text-zinc-500">/</span>
+                  <span className="text-zinc-400 font-normal dark:text-zinc-500">Portfolio</span>
                 </div>
               </a>
 
@@ -59,13 +59,13 @@ function App() {
                 <a
                   href="#"
                   onClick={goProjects}
-                  className="text-[15px] font-normal text-zinc-900 hover:text-zinc-500 transition-colors cursor-pointer"
+                  className="text-[15px] font-normal text-zinc-900 hover:text-zinc-500 transition-colors cursor-pointer dark:text-zinc-100 dark:hover:text-zinc-300"
                 >
                   Projects
                 </a>
-                <a href="#services" className="text-[15px] font-normal text-zinc-900 hover:text-zinc-500 transition-colors">Services</a>
-                <a href="#about" className="text-[15px] font-normal text-zinc-900 hover:text-zinc-500 transition-colors">About me</a>
-                <a href="#testimonials" className="text-[15px] font-normal text-zinc-900 hover:text-zinc-500 transition-colors">Testimonials</a>
+                <a href="#services" className="text-[15px] font-normal text-zinc-900 hover:text-zinc-500 transition-colors dark:text-zinc-100 dark:hover:text-zinc-300">Services</a>
+                <a href="#about" className="text-[15px] font-normal text-zinc-900 hover:text-zinc-500 transition-colors dark:text-zinc-100 dark:hover:text-zinc-300">About me</a>
+                <a href="#testimonials" className="text-[15px] font-normal text-zinc-900 hover:text-zinc-500 transition-colors dark:text-zinc-100 dark:hover:text-zinc-300">Testimonials</a>
               </nav>
 
               {/* Right Side - CTA Button */}

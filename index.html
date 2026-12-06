@@ -21,13 +21,20 @@
     <script>
       // Set theme class before React hydrates to prevent flash of wrong theme
       (function () {
-        var saved = localStorage.getItem("devign-theme");
-        var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        var shouldBeDark = saved === "dark" || (!saved && systemDark);
-        if (shouldBeDark) {
-          document.documentElement.classList.add("dark");
-        } else {
-          document.documentElement.classList.remove("dark");
+        try {
+          var saved = localStorage.getItem("devign-theme");
+          var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var shouldBeDark = saved === "dark" || (!saved && systemDark);
+          if (shouldBeDark) {
+            document.documentElement.classList.add("dark");
+          } else {
+            document.documentElement.classList.remove("dark");
+          }
+        } catch (e) {
+          // localStorage may be blocked; fall back to system preference
+          if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            document.documentElement.classList.add("dark");
+          }
         }
       })();
     </script>
