@@ -51,12 +51,17 @@ export default function ProjectShowcase() {
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#10b981] mb-3">
             SELECTED PROJECTS
           </p>
-          <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-4">
-            <h2 className="font-display uppercase text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[0.95] text-zinc-950">
-              Recent projects, built to perform.
-            </h2>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="flex flex-col gap-1 leading-none">
+              <h2 className="font-display uppercase text-3xl md:text-4xl lg:text-5xl tracking-tight text-zinc-950">
+                DESIGNED WITH CLARITY.
+              </h2>
+              <h3 className="font-display uppercase text-3xl md:text-4xl lg:text-5xl tracking-tight text-zinc-950">
+                ENGINEERED TO SCALE.
+              </h3>
+            </div>
             <p className="text-sm md:text-base text-zinc-500">
-              Each frame opens the live project preview.
+              Each frame opens the live project overview.
             </p>
           </div>
         </div>

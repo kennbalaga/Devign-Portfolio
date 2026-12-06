@@ -2,67 +2,122 @@
 
 import ScrollReveal from "./ScrollReveal";
 import FigmaBoundingBox from "./FigmaBoundingBox";
-import {
-  AppWindow,
-  Zap,
-  LayoutGrid,
-  Box,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const services = [
   {
-    Icon: AppWindow,
-    title: "Web Design",
+    number: "01",
+    category: "Brand Direction",
+    title: "Brand Identity Design",
     description:
-      "Modern, user-focused websites built with clarity, strong hierarchy, and purposeful visual direction.",
+      "Ensuring every pixel and visual concept doesn't just look stunning, but tells a powerful story about your brand.",
+    tags: ["Visual Identity", "Typography", "Art Direction"],
+    image: "https://picsum.photos/seed/brand-direction/800/1000.jpg",
   },
   {
-    Icon: Zap,
-    title: "Framer Development",
+    number: "02",
+    category: "Interface Systems",
+    title: "UI/UX Design",
     description:
-      "Responsive, scalable builds in Framer with clean structure, smooth interactions, and precise execution.",
+      "Designing intuitive, user-centered interfaces and scalable design systems for modern web applications.",
+    tags: ["Wireframing", "Design Systems", "Prototyping"],
+    image: "https://picsum.photos/seed/interface-systems/800/1000.jpg",
   },
   {
-    Icon: LayoutGrid,
-    title: "UX & Interface Systems",
+    number: "03",
+    category: "Engineering",
+    title: "Front-End Development",
     description:
-      "Thoughtful design systems that ensure consistency, usability, seamless workflows, and long-term digital scalability.",
-  },
-  {
-    Icon: Box,
-    title: "Brand & Visual Direction",
-    description:
-      "Cohesive visual identities that align typography, color, layout systems, and structured design language.",
+      "Building responsive, high-performance front-end architectures with clean code and seamless interactions.",
+    tags: ["React & Tailwind", "Framer", "Web Apps"],
+    image: "https://picsum.photos/seed/engineering/800/1000.jpg",
   },
 ];
 
 export default function ServicesSection() {
   return (
     <section id="services" className="w-full py-24 px-6">
-      <div className="max-w-5xl mx-auto">
-        {/* Centered Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <h2 className="font-serif text-3xl md:text-4xl font-semibold text-zinc-950 tracking-tight pb-3 border-b border-indigo-200/70">
-            What I do
-          </h2>
+      <div className="max-w-6xl mx-auto md:px-8">
+        {/* Section Header — Matches Projects Section Header */}
+        <div className="w-full mb-14 flex flex-col">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            {/* Left Side — Subtitle */}
+            <p className="text-sm md:text-base text-zinc-500">
+              Hover each card to explore deliverables.
+            </p>
+            {/* Right Side — Main Heading Stack */}
+            <div className="flex flex-col gap-1 leading-none text-left md:text-right">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#10b981] mb-3">
+                WHAT I DO
+              </p>
+              <h2 className="font-display uppercase tracking-tight text-3xl md:text-4xl lg:text-5xl text-zinc-950 leading-[0.95]">
+                CRAFTED INTERFACES.
+              </h2>
+              <h3 className="font-display uppercase tracking-tight text-3xl md:text-4xl lg:text-5xl text-zinc-950 leading-[0.95]">
+                BUILT FOR IMPACT.
+              </h3>
+            </div>
+          </div>
         </div>
 
-        {/* 2x2 Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-16 items-start">
-          {services.map((service, index) => (
-            <ScrollReveal key={service.title} delay={200 + index * 100}>
-              <FigmaBoundingBox>
-                <div className="flex flex-col items-start text-left">
-                  <service.Icon
-                    className="w-7 h-7 text-zinc-950 stroke-[1.75] mb-5"
-                    aria-hidden="true"
+        {/* 3-Column Vertical Portrait Card Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          {services.map((service) => (
+            <ScrollReveal key={service.title} delay={200}>
+              <FigmaBoundingBox className="w-full">
+                <div className="group relative w-full h-[500px] rounded-2xl overflow-hidden flex flex-col justify-end p-6 md:p-8 select-none">
+                  {/* Full-Bleed Background Image */}
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    className="absolute inset-0 w-full h-full object-cover rounded-2xl group-hover:scale-105 transition-transform duration-700 ease-out"
+                    loading="lazy"
+                    onError={(e) => {
+                      e.target.src = `https://picsum.photos/800/1000.jpg?blur=2&seed=${service.title}`;
+                    }}
                   />
-                  <h3 className="text-lg md:text-xl font-semibold text-zinc-950 tracking-tight mb-3">
-                    {service.title}
-                  </h3>
-                  <p className="text-[15px] md:text-base text-zinc-500 leading-relaxed max-w-md">
-                    {service.description}
-                  </p>
+
+                  {/* Bottom Gradient Scrim — for text legibility (consistent, no hover pop) */}
+                  <div
+                    className="absolute inset-0 rounded-2xl bg-gradient-to-t from-black/80 via-black/35 to-transparent transition-all duration-500 pointer-events-none"
+                  />
+
+                  {/* Content Wrapper — pinned to bottom */}
+                  <div className="relative z-10 w-full flex flex-col justify-end transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                    {/* Top Header Row */}
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex flex-col">
+                        <span className="text-xs font-medium text-white/80 tracking-tight mb-2 block">
+                          {service.number} · {service.category}
+                        </span>
+                        <h3 className="text-2xl md:text-3xl font-bold text-white leading-tight tracking-tight">
+                          {service.title}
+                        </h3>
+                      </div>
+                      <button
+                        className="w-9 h-9 rounded-full bg-white/10 text-white flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:rotate-180"
+                        aria-label="Expand service details"
+                      >
+                        <ArrowUpRight className="w-5 h-5" />
+                      </button>
+                    </div>
+
+                    {/* Accordion Reveal — Grid Row Transition */}
+                    <div
+                      className="grid grid-rows-[0fr] opacity-0 group-hover:grid-rows-[1fr] group-hover:opacity-100 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    >
+                      <div className="overflow-hidden">
+                        <p className="pt-4 text-sm text-white/80 leading-relaxed">
+                          {service.description}
+                        </p>
+                        <div className="pt-5 flex flex-wrap items-center gap-4 text-xs font-semibold text-white/90 tracking-tight">
+                          {service.tags.map((tag) => (
+                            <span key={tag}>{tag}</span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </FigmaBoundingBox>
             </ScrollReveal>
