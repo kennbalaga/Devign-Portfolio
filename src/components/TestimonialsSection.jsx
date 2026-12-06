@@ -45,7 +45,6 @@ function TestimonialCard({ testimonial }) {
         <StarIcon />
         <StarIcon />
         <StarIcon />
-        <StarIcon />
       </div>
 
       {/* Quote Text */}
@@ -98,42 +97,43 @@ function StatsCard() {
 
 export default function TestimonialsSection() {
   return (
-    <section id="testimonials" className="w-full py-12 md:py-16 px-6">
-      <div className="max-w-7xl mx-auto">
-        {/* Content constrained to Project Showcase card boundaries (1128px) */}
-        <div className="max-w-[1128px] mx-auto">
-          {/* 2x2 Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-            {/* Top-Left: Section Intro Text */}
-            <ScrollReveal delay={200}>
-              <div className="flex flex-col justify-start py-2 pr-6">
-                <p className="font-body text-xs tracking-widest uppercase text-zinc-500 mb-3">
-                  TESTIMONIALS
-                </p>
-                <h2 className="font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[0.95] text-zinc-950 mb-4">
-                  WHAT MY CLIENTS SAY
-                </h2>
-                <p className="font-body text-sm md:text-base leading-relaxed tracking-wide uppercase max-w-md text-zinc-500">
-                  HERE'S WHAT MY CLIENTS HAVE SHARED ABOUT THEIR EXPERIENCES WORKING WITH ME. THEIR TRUST AND SATISFACTION MOTIVATE ME TO CONTINUE DELIVERING WORK THAT MAKES AN IMPACT.
-                </p>
-              </div>
-            </ScrollReveal>
+    <section id="testimonials" className="w-full py-16 md:py-20 px-6">
+      <div className="max-w-[1128px] mx-auto">
+        {/* Section Header */}
+        <div className="text-right mb-12">
+          <ScrollReveal delay={200}>
+            <p className="font-body text-xs tracking-widest uppercase text-zinc-500 mb-3">
+              TESTIMONIALS
+            </p>
+          </ScrollReveal>
+          <ScrollReveal delay={300}>
+            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[0.95] text-zinc-950 mb-4">
+              WHAT MY CLIENTS SAY
+            </h2>
+          </ScrollReveal>
+          <ScrollReveal delay={400}>
+            <p className="font-body text-sm md:text-base leading-relaxed tracking-wide uppercase max-w-md text-zinc-500">
+              HERE'S WHAT MY CLIENTS HAVE SHARED ABOUT THEIR EXPERIENCES WORKING WITH ME. THEIR TRUST AND SATISFACTION MOTIVATE ME TO CONTINUE DELIVERING WORK THAT MAKES AN IMPACT.
+            </p>
+          </ScrollReveal>
+        </div>
 
-            {/* Top-Right: Testimonial Card 1 */}
-            <ScrollReveal delay={400}>
-              <TestimonialCard testimonial={testimonials[0]} />
-            </ScrollReveal>
+        {/* 2x2 Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+          {/* Top-Right: Testimonial Card 1 */}
+          <ScrollReveal delay={500}>
+            <TestimonialCard testimonial={testimonials[0]} />
+          </ScrollReveal>
 
-            {/* Bottom-Left: Testimonial Card 2 */}
-            <ScrollReveal delay={600}>
-              <TestimonialCard testimonial={testimonials[1]} />
-            </ScrollReveal>
+          {/* Bottom-Left: Testimonial Card 2 */}
+          <ScrollReveal delay={600}>
+            <TestimonialCard testimonial={testimonials[1]} />
+          </ScrollReveal>
 
-            {/* Bottom-Right: Dark Stats Card */}
-            <ScrollReveal delay={800}>
-              <StatsCard />
-            </ScrollReveal>
-          </div>
+          {/* Bottom-Right: Dark Stats Card */}
+          <ScrollReveal delay={700}>
+            <StatsCard />
+          </ScrollReveal>
         </div>
       </div>
     </section>

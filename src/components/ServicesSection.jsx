@@ -36,34 +36,36 @@ const services = [
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="w-full py-24 px-6">
-      <div className="max-w-6xl mx-auto md:px-8">
-        {/* Section Header — Matches Projects Section Header */}
-        <div className="w-full mb-14 flex flex-col">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            {/* Left Side — Subtitle */}
-            <p className="text-sm md:text-base text-zinc-500">
-              Hover each card to explore deliverables.
-            </p>
-            {/* Right Side — Main Heading Stack */}
-            <div className="flex flex-col gap-1 leading-none text-left md:text-right">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#10b981] mb-3">
+    <section id="services" className="w-full py-16 md:py-20 px-6">
+      <div className="max-w-[1128px] mx-auto">
+        {/* Section Header */}
+        <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="flex flex-col gap-1 leading-none">
+            <ScrollReveal delay={200}>
+              <p className="font-body text-xs tracking-widest uppercase text-zinc-500 mb-3">
                 WHAT I DO
               </p>
+            </ScrollReveal>
+            <ScrollReveal delay={300}>
               <h2 className="font-display uppercase tracking-tight text-3xl md:text-4xl lg:text-5xl text-zinc-950 leading-[0.95]">
                 CRAFTED INTERFACES.
               </h2>
               <h3 className="font-display uppercase tracking-tight text-3xl md:text-4xl lg:text-5xl text-zinc-950 leading-[0.95]">
                 BUILT FOR IMPACT.
               </h3>
-            </div>
+            </ScrollReveal>
           </div>
+          <ScrollReveal delay={400}>
+            <p className="text-sm md:text-base text-zinc-500">
+              Hover each card to explore deliverables.
+            </p>
+          </ScrollReveal>
         </div>
 
         {/* 3-Column Vertical Portrait Card Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
           {services.map((service) => (
-            <ScrollReveal key={service.title} delay={200}>
+            <ScrollReveal key={service.title} delay={500}>
               <FigmaBoundingBox className="w-full">
                 <div className="group relative w-full h-[500px] rounded-2xl overflow-hidden flex flex-col justify-end p-6 md:p-8 select-none">
                   {/* Full-Bleed Background Image */}

@@ -44,32 +44,36 @@ const projects = [
 
 export default function ProjectShowcase() {
   return (
-    <section id="projects" className="w-full py-24 px-6">
-      <div className="max-w-5xl mx-auto">
-        {/* Section Header Row */}
-        <div className="mb-14">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#10b981] mb-3">
-            SELECTED PROJECTS
-          </p>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="flex flex-col gap-1 leading-none">
-              <h2 className="font-display uppercase text-3xl md:text-4xl lg:text-5xl tracking-tight text-zinc-950">
-                DESIGNED WITH CLARITY.
-              </h2>
-              <h3 className="font-display uppercase text-3xl md:text-4xl lg:text-5xl tracking-tight text-zinc-950">
-                ENGINEERED TO SCALE.
-              </h3>
-            </div>
-            <p className="text-sm md:text-base text-zinc-500">
-              Each frame opens the live project overview.
+    <section id="projects" className="w-full py-16 md:py-20 px-6">
+      <div className="max-w-[1128px] mx-auto">
+        {/* Section Header */}
+        <div className="mb-12">
+          <ScrollReveal delay={200}>
+            <p className="font-body text-xs tracking-widest uppercase text-zinc-500 mb-3">
+              SELECTED PROJECTS
             </p>
-          </div>
+          </ScrollReveal>
+          <ScrollReveal delay={300}>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="flex flex-col gap-1 leading-none">
+                <h2 className="font-display uppercase text-3xl md:text-4xl lg:text-5xl tracking-tight text-zinc-950">
+                  DESIGNED WITH CLARITY.
+                </h2>
+                <h3 className="font-display uppercase text-3xl md:text-4xl lg:text-5xl tracking-tight text-zinc-950">
+                  ENGINEERED TO SCALE.
+                </h3>
+              </div>
+              <p className="text-sm md:text-base text-zinc-500">
+                Each frame opens the live project overview.
+              </p>
+            </div>
+          </ScrollReveal>
         </div>
 
         {/* 2x2 Project Frame Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16 items-start">
           {projects.map((project) => (
-            <ScrollReveal key={project.id} delay={200}>
+            <ScrollReveal key={project.id} delay={400}>
               <div className="flex flex-col items-start text-left group">
                 {/* Part A — Figma Artboard Frame Label */}
                 <p className="font-mono text-xs md:text-sm text-zinc-500 tracking-tight select-none mb-2.5">
