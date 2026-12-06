@@ -18,6 +18,19 @@
       </div>
     </div>
     <div id="root"></div>
+    <script>
+      // Set theme class before React hydrates to prevent flash of wrong theme
+      (function () {
+        var saved = localStorage.getItem("devign-theme");
+        var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var shouldBeDark = saved === "dark" || (!saved && systemDark);
+        if (shouldBeDark) {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
     <script>
       // Fallback: remove preloader if React never mounts

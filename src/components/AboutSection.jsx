@@ -55,7 +55,7 @@ export default function AboutSection() {
 
             {/* Right Column: Bio & CTA */}
             <div className="lg:col-span-7 flex flex-col items-end text-right">
-              <div className="font-body text-sm md:text-base leading-relaxed tracking-wide text-zinc-600 max-w-xl space-y-6 mb-12">
+              <div className="font-body text-sm md:text-base leading-relaxed tracking-wide text-zinc-600 max-w-xl space-y-6 mb-12 dark:text-zinc-300">
                 <p>
                   HI, I'M KENN BALAGA. A MULTIDISCIPLINARY DESIGNER FOCUSED ON CREATING DIGITAL EXPERIENCES THAT BALANCE AESTHETICS WITH PURPOSE. MY WORK COMBINES STRATEGIC THINKING, VISUAL CLARITY, AND CAREFUL ATTENTION TO DETAIL TO HELP BRANDS COMMUNICATE WITH CONFIDENCE.
                 </p>
@@ -92,12 +92,12 @@ export default function AboutSection() {
               <div className="flex flex-col sm:flex-row gap-8 sm:gap-12">
                 {/* Call Block */}
                 <div>
-                  <span className="font-body text-xs font-bold tracking-wider uppercase text-zinc-500 mb-1 block">
+                  <span className="font-body text-xs font-bold tracking-wider uppercase text-zinc-500 mb-1 block dark:text-zinc-400">
                     CALL TODAY :
                   </span>
                   <a
                     href="tel:09972504710"
-                    className="font-body text-sm md:text-base text-zinc-600 hover:text-black transition-colors"
+                    className="font-body text-sm md:text-base text-zinc-600 hover:text-black transition-colors dark:text-zinc-300 dark:hover:text-white"
                   >
                     09972504710
                   </a>
@@ -105,12 +105,12 @@ export default function AboutSection() {
 
                 {/* Email Block */}
                 <div>
-                  <span className="font-body text-xs font-bold tracking-wider uppercase text-zinc-500 mb-1 block">
+                  <span className="font-body text-xs font-bold tracking-wider uppercase text-zinc-500 mb-1 block dark:text-zinc-400">
                     EMAIL :
                   </span>
                   <a
                     href={`mailto:${import.meta.env.VITE_CONTACT_EMAIL ?? "kennbalaga@gmail.com"}`}
-                    className="font-body text-sm md:text-base text-zinc-600 hover:text-black transition-colors"
+                    className="font-body text-sm md:text-base text-zinc-600 hover:text-black transition-colors dark:text-zinc-300 dark:hover:text-white"
                   >
                     kennbalaga@gmail.com
                   </a>
