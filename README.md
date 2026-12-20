@@ -108,4 +108,6 @@ The site deploys to GitHub Pages through `.github/workflows/ci.yml`, which lints
 
 Because `.env` is gitignored, the workflow defines the production `VITE_*` values in its `lint-and-build` job. Update those values there when the site configuration changes, or move them to repository-level variables/secrets if you prefer.
 
-`vite.config.js` sets `base: '/Devign-Portfolio/'` to match the GitHub Pages repository path. If the repository is renamed or deployed to a custom domain, update `base` accordingly.
+`vite.config.js` uses `/Devign-Portfolio/` for GitHub Pages and `/` when Vercel's `VERCEL=1` build variable is present. This keeps asset URLs correct on both hosts. If the GitHub Pages repository is renamed or uses a custom domain, update the Pages path in that file.
+
+Vercel detects Vite and publishes `dist` automatically. The checked-in `.env.production` sets `VITE_SHOW_PRELOADER=false` so the HTML preloader flag has a value even when no project-level environment variable is configured. A Vercel environment variable with the same name can override it. When checking a deployment, make sure Vercel built the latest commit from `main`.
