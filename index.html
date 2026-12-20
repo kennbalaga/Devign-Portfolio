@@ -2,19 +2,21 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Kenn Balaga is a multidisciplinary designer and developer creating thoughtful digital experiences." />
+    <meta name="theme-color" content="#f7f9fc" />
     <title>DEVIGN Portfolio</title>
 
     <script>
       // Set theme class before first paint to prevent a flash of the wrong theme.
       (function () {
         try {
-          var saved = localStorage.getItem("devign-theme");
-          var shouldBeDark = saved ? saved === "dark" : true;
+          var saved = localStorage.getItem("devign-theme-v2");
+          var shouldBeDark = saved === "dark";
           document.documentElement.classList.toggle("dark", shouldBeDark);
         } catch (e) {
-          document.documentElement.classList.add("dark");
+          document.documentElement.classList.remove("dark");
         }
       })();
     </script>
@@ -28,8 +30,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #fafafa;
-        background: #050505;
+        color: #142139;
+        background: #f7f9fc;
         font-family: "Space Grotesk", system-ui, sans-serif;
       }
       #preloader .preloader-label {
@@ -38,7 +40,7 @@
         font-size: 11px;
         text-transform: uppercase;
         letter-spacing: 0.1em;
-        color: #a1a1aa;
+        color: #4e6076;
       }
       #preloader .preloader-center {
         position: absolute;
@@ -52,22 +54,27 @@
         height: 3px;
         margin-bottom: 8px;
         overflow: hidden;
-        background: #1f2937;
+        background: #d7e1ef;
         border-radius: 999px;
       }
       #preloader-bar {
         width: 0%;
         height: 100%;
-        background: #3b82f6;
-        box-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
+        background: #155bb8;
+        box-shadow: 0 0 12px rgba(21, 91, 184, 0.25);
         transition: width 0.2s ease-out;
       }
       #preloader-pct {
         margin: 0;
         font-size: 13px;
         font-weight: 600;
-        color: #fafafa;
+        color: #142139;
       }
+      .dark #preloader { color: #f4f8ff; background: #08111f; }
+      .dark #preloader .preloader-label { color: #a5b7d1; }
+      .dark #preloader-track { background: #2a3d59; }
+      .dark #preloader-bar { background: #82b7ff; }
+      .dark #preloader-pct { color: #f4f8ff; }
     </style>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -6,7 +6,6 @@ export const projects = [
     title: "Peer-to-peer gym booking",
     description:
       "A seamless booking interface connecting local fitness centers with everyday athletes.",
-    image: "https://picsum.photos/seed/fithub/800/500.jpg",
   },
   {
     id: 2,
@@ -15,7 +14,6 @@ export const projects = [
     title: "Course-based social network",
     description:
       "An interactive academic community platform designed for real-time student collaboration.",
-    image: "https://picsum.photos/seed/clazo/800/500.jpg",
   },
   {
     id: 3,
@@ -24,7 +22,6 @@ export const projects = [
     title: "Workforce & attendance analytics",
     description:
       "A unified dashboard turning complex attendance logs into clear, actionable visual insights.",
-    image: "https://picsum.photos/seed/workforce/800/500.jpg",
   },
   {
     id: 4,
@@ -33,6 +30,5 @@ export const projects = [
     title: "Minimalist brand identity system",
     description:
       "A stripped-back visual language and web experience built for maximum clarity.",
-    image: "https://picsum.photos/seed/unmark-studio/800/500.jpg",
   },
 ];

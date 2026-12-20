@@ -5,9 +5,9 @@ import { useCallback, useEffect, useState } from "react";
 /**
  * Modernized loading screen that matches the DEVIGN portfolio theme.
  *
- * - Same `#f4f4f1` canvas background + subtle pixel grid as the site
+ * - Uses the active page theme
  * - "PREPARING PORTFOLIO" label at top-center (where the wordmark was)
- * - Emerald horizontal progress line dead-center with the percent indicator
+ * - Blue horizontal progress line with the percent indicator
  * - Smooth fade-in / fade-out using the theme's cubic-bezier easing
  *
  * @param {Function} onComplete Called once the exit animation finishes.
@@ -52,7 +52,7 @@ export default function LoadingScreen({ onComplete }) {
 
   return (
     <div
-      className={`fixed inset-0 z-[60] bg-[#050505] overflow-hidden flex items-center justify-center text-center ${
+      className={`fixed inset-0 z-[60] overflow-hidden flex items-center justify-center bg-[var(--page)] text-center text-[var(--foreground)] ${
         exiting
           ? "animate-loading-fade-out pointer-events-none"
           : "animate-loading-fade-in"
@@ -63,23 +63,23 @@ export default function LoadingScreen({ onComplete }) {
 
       {/* Label at top-center, just above the progress bar */}
       <div className="absolute top-[45%] left-1/2 -translate-x-1/2 flex flex-col items-center gap-1">
-        <span className="font-body text-[11px] font-medium tracking-widest uppercase text-zinc-400 dark:text-zinc-300">
+        <span className="font-body text-[11px] font-medium tracking-widest uppercase text-[var(--muted)]">
           PREPARING PORTFOLIO
         </span>
       </div>
 
       {/* Progress line + percent dead-center */}
       <div className="absolute top-[50%] left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 w-full max-w-[280px]">
-        <div className="w-full h-[3px] bg-white/10 rounded-full overflow-hidden">
+        <div className="w-full h-[3px] overflow-hidden rounded-full bg-[var(--line)]">
           <div
-            className="h-full bg-blue-500 rounded-full shadow-[0_0_12px_rgba(59,130,246,0.5)]"
+            className="h-full rounded-full bg-[var(--accent)]"
             style={{
               width: `${progress}%`,
               transition: "width 0.2s ease-out",
             }}
           />
         </div>
-        <span className="font-body text-[13px] font-semibold text-zinc-900 dark:text-zinc-100">
+        <span className="font-body text-[13px] font-semibold text-[var(--foreground)]">
           {progress}%
         </span>
       </div>

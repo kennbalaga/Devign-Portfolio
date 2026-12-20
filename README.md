@@ -1,6 +1,8 @@
 # DEVIGN Portfolio
 
-Personal portfolio for Kenn Balaga, a multidisciplinary designer. Built with React and Vite, styled with Tailwind CSS v4, and animated with Lenis smooth scrolling and scroll-triggered reveals. The interface uses a Figma-inspired visual language: selection bounding boxes and artboard labels.
+Personal portfolio for Kenn Balaga, a multidisciplinary designer and developer. Built with React and Vite, styled with Tailwind CSS v4, and animated with Lenis smooth scrolling and scroll-triggered reveals. The interface uses a Figma-inspired visual language: selection bounding boxes and artboard labels.
+
+Project artboards are labeled concept previews until real screenshots are available. The portfolio does not display client testimonials or outcome metrics without verified source material.
 
 ## Tech stack
 
@@ -45,13 +47,17 @@ Copy `.env.example` to `.env` and adjust the values. Only variables prefixed wit
 | `VITE_ENABLE_ANALYTICS`  | Analytics feature flag (not currently wired up)               |
 | `VITE_SHOW_PRELOADER`    | Set to `false` to skip the loading screen                     |
 
-`VITE_SITE_NAME` should be the brand only (`DEVIGN`), because the header renders it as `DEVIGN / Portfolio`.
+`VITE_SITE_NAME` should be the brand only (`DEVIGN`), because the header uses it as the wordmark.
+
+## Pages and navigation
+
+The menu opens separate Home, Projects, Services, About me, and Contact views. Inner pages use shareable query URLs such as `/Devign-Portfolio/?page=services`; browser Back/Forward and refresh restore the selected page. The menu closes before navigating, and page changes use a short crossfade when View Transitions are available.
 
 ## Project structure
 
 ```
 src/
-  App.jsx                 Home view, navigation, and section layout
+  App.jsx                 Page navigation and home layout
   main.jsx                React entry point
   config.js               Site name, title, and contact email from env
   index.css               Tailwind import, theme tokens, keyframes
@@ -60,23 +66,33 @@ src/
   hooks/
     useLenis.js           Smooth-scroll setup and cleanup
     useTheme.js           Class-based dark mode + localStorage persistence
+    useMenuFocus.js       Drawer focus and scroll management
   components/
     LoadingScreen.jsx     Animated preloader
     FigmaBoundingBox.jsx  Hover selection frame with measured dimensions
     ScrollReveal.jsx      Scroll-triggered fade/slide reveal
     ProjectShowcase.jsx   Featured project grid (home)
     ProjectsPage.jsx      Full projects view
+    ServicesPage.jsx      Services view
+    AboutPage.jsx         About view
+    ContactPage.jsx       Contact view
+    PageLayout.jsx        Shared inner-page layout
     ProjectDialog.jsx     Accessible project overview dialog
+    ProjectVisual.jsx     Labeled concept previews for projects
+    SiteNavigation.jsx    Shared header and themed navigation drawer
+    SiteNavigation.css    Navigation styles and menu transition
     ServicesSection.jsx   Service cards
-    AboutSection.jsx      Bio, contact details, socials
-    TestimonialsSection.jsx
+    AboutSection.jsx      Bio and contact details
+    ApproachSection.jsx   Design and development process
     Footer.jsx
     ThemeToggle.jsx
 ```
 
 ## Theming
 
-Dark mode is class-based: `useTheme` toggles `.dark` on `<html>` and persists the choice in `localStorage` under `devign-theme`. An inline script in `index.html` applies the saved (or system) theme before first paint to avoid a flash.
+Light mode is the default, including the hero and loading screen. `useTheme` toggles `.dark` on `<html>` and saves the choice in `localStorage` under `devign-theme-v2`. An inline script in `index.html` applies the saved theme before first paint.
+
+Theme switching uses a short page crossfade where View Transitions are supported, with CSS color transitions as a fallback. Reduced-motion preferences disable the animation.
 
 Tailwind v4 does not auto-load `tailwind.config.js`, so the `dark` variant is declared explicitly in `src/index.css`:
 

@@ -15,7 +15,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
  *                                          real pixel size is measured via
  *                                          ResizeObserver
  * @param {boolean}         showHandles     Toggle the 8 corner/edge handles
- * @param {"green" | "blue"} color          Frame color theme
  * @param {boolean}         showCollaborator Show orange multiplayer cursor +
  *                                          badge at top-right corner
  */
@@ -24,7 +23,6 @@ export default function FigmaBoundingBox({
   className = "",
   dimensions,
   showHandles = true,
-  color = "green",
   showCollaborator = false,
 }) {
   const ref = useRef(null);
@@ -61,8 +59,8 @@ export default function FigmaBoundingBox({
     };
   }, [measure]);
 
-  const borderColor = color === "blue" ? "border-[#4f46e5]" : "border-[#10b981]";
-  const pillBg = color === "blue" ? "bg-[#4f46e5]" : "bg-[#10b981]";
+  const borderColor = "border-[var(--accent)]";
+  const pillBg = "bg-[var(--accent)]";
   const label = dimensions ?? (dims ? `${dims.w} × ${dims.h}` : null);
 
   return (
@@ -109,7 +107,7 @@ export default function FigmaBoundingBox({
         {/* Bottom-center dimension / label pill */}
         {label && (
           <div className="-bottom-6 left-1/2 -translate-x-1/2 absolute translate-y-1 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-200 delay-75">
-            <span className={`${pillBg} text-white text-[11px] font-mono leading-none px-2.5 py-1 rounded-[4px] whitespace-nowrap shadow-xs`}>
+            <span className={`${pillBg} text-[var(--page)] text-[11px] font-mono leading-none px-2.5 py-1 rounded-[4px] whitespace-nowrap shadow-xs`}>
               {label}
             </span>
           </div>

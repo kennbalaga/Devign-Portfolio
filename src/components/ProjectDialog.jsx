@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { getLenis } from "../hooks/useLenis";
+import ProjectVisual from "./ProjectVisual";
 
 /**
  * Accessible project overview dialog.
@@ -80,55 +81,48 @@ export default function ProjectDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-dialog-title"
-        className="relative my-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-zinc-200/80 bg-[#f4f4f1] shadow-2xl dark:border-zinc-700 dark:bg-zinc-900"
+        className="relative my-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] shadow-2xl"
       >
         <button
           ref={closeButtonRef}
           type="button"
           onClick={onClose}
           aria-label="Close project overview"
-          className="absolute right-4 top-4 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-zinc-950/60 text-white backdrop-blur-sm transition-colors hover:bg-zinc-950/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          className="absolute right-4 top-4 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-zinc-950/60 text-white backdrop-blur-sm transition-colors hover:bg-zinc-950/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
           <X className="h-5 w-5" />
         </button>
 
-        <div className="aspect-[16/9] w-full overflow-hidden border-b border-zinc-200/80 bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800">
-          <img
-            src={project.image}
-            alt={project.title}
-            className="h-full w-full object-cover"
-            onError={(event) => {
-              event.target.src = `https://picsum.photos/800/500.jpg?blur=2&seed=${project.id}`;
-            }}
-          />
+        <div className="aspect-[16/9] w-full overflow-hidden border-b border-[var(--line)]">
+          <ProjectVisual project={project} />
         </div>
 
         <div className="p-6 sm:p-8">
-          <p className="font-mono text-xs uppercase tracking-[0.15em] text-zinc-500 dark:text-zinc-400">
+          <p className="font-mono text-xs uppercase tracking-[0.15em] text-[var(--muted)]">
             {project.frameLabel}
           </p>
           <h2
             id="project-dialog-title"
-            className="mt-2 font-display text-3xl uppercase tracking-tight text-zinc-950 dark:text-zinc-100 sm:text-4xl"
+            className="mt-2 font-display text-3xl uppercase tracking-tight text-[var(--foreground)] sm:text-4xl"
           >
             {project.title}
           </h2>
-          <p className="mt-2 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-2 font-mono text-xs text-[var(--muted)]">
             {project.metadata}
           </p>
-          <p className="mt-5 max-w-xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+          <p className="section-copy mt-5 max-w-xl text-sm">
             {project.description}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-zinc-200/80 pt-4 dark:border-zinc-700">
-            <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-zinc-500 dark:text-zinc-400">
+          <div className="section-rule mt-8 flex flex-wrap items-center justify-between gap-4 border-t pt-4">
+            <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--muted)]">
               Project {String(index + 1).padStart(2, "0")} /{" "}
               {String(total).padStart(2, "0")}
             </span>
             <button
               type="button"
               onClick={onClose}
-              className="cursor-pointer rounded-xl border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
+              className="action-button"
             >
               Back to work
             </button>

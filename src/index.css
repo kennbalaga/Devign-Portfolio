@@ -14,9 +14,42 @@
   --font-serif: "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", serif;
 }
 
+:root {
+  --page: #f7f9fc;
+  --surface: #ffffff;
+  --foreground: #142139;
+  --muted: #4e6076;
+  --line: #d7e1ef;
+  --accent: #155bb8;
+}
+
+.dark {
+  --page: #08111f;
+  --surface: #101e33;
+  --foreground: #f4f8ff;
+  --muted: #a5b7d1;
+  --line: #2a3d59;
+  --accent: #82b7ff;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 500ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, transform !important;
+  transition-duration: 500ms !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
 @layer base {
   html {
     @apply scroll-auto;
+    scrollbar-gutter: stable;
   }
 
   /* Lenis smooth scroll classes are applied to <html> */
@@ -30,20 +63,97 @@
   body {
     @apply m-0 antialiased;
     font-family: var(--font-body);
-    background-color: #050505;
+    background-color: var(--page);
     background-image: none;
-    color: #fafafa;
+    color: var(--foreground);
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   .dark body {
-    background-color: #050505;
+    background-color: var(--page);
     background-image: none;
-    color: #fafafa;
+    color: var(--foreground);
   }
 
   #root {
     @apply min-h-screen;
+  }
+}
+
+@layer components {
+  .section-shell {
+    width: 100%;
+    padding: 5rem clamp(1.5rem, 5vw, 5rem);
+    scroll-margin-top: 5rem;
+  }
+
+  .section-inner {
+    width: 100%;
+    max-width: 1400px;
+    margin-inline: auto;
+  }
+
+  .section-kicker {
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    color: var(--foreground);
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    line-height: 0.98;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .section-copy { color: var(--muted); line-height: 1.65; }
+  .surface-card { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
+  .section-rule { border-color: var(--line); }
+
+  .action-button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border: 1px solid var(--foreground);
+    border-radius: 9999px;
+    background: var(--foreground);
+    color: var(--page);
+    padding: 0.65rem 1.35rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
+
+  .action-button:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  :where(a, button, [role="button"]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+  }
+
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
