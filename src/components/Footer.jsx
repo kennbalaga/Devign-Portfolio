@@ -12,7 +12,7 @@ export default function Footer({ onNavigate, currentPage = "Home" }) {
   ];
 
   return (
-    <footer className="section-rule w-full border-t px-[clamp(1.5rem,5vw,5rem)] pb-10 pt-14 text-[var(--foreground)]">
+    <footer className="section-rule w-full border-t px-[var(--page-gutter)] pb-10 pt-14 text-[var(--foreground)]">
       <div className="section-inner">
         <div className="flex flex-col justify-between gap-10 md:flex-row">
           <div>

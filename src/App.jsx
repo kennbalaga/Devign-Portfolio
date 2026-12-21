@@ -9,14 +9,13 @@ import AboutSection from "./components/AboutSection";
 import ApproachSection from "./components/ApproachSection";
 import Footer from "./components/Footer";
 import ScrollReveal from "./components/ScrollReveal";
-import FigmaBoundingBox from "./components/FigmaBoundingBox";
 import ProjectsPage from "./components/ProjectsPage";
 import ServicesPage from "./components/ServicesPage";
 import AboutPage from "./components/AboutPage";
 import ContactPage from "./components/ContactPage";
 import LoadingScreen from "./components/LoadingScreen";
 import SiteNavigation from "./components/SiteNavigation";
-import MatrixRain from "./components/MatrixRain";
+import HeroSection from "./components/HeroSection";
 import SectionHeading from "./components/SectionHeading";
 import { siteName, siteTitle, contactEmail } from "./config";
 
@@ -92,7 +91,6 @@ function App() {
     if (view === nextView) scrollToTarget(0);
     else switchView(nextView);
   };
-  const goProjects = () => navigate("projects");
 
   const handleLoadingComplete = () => setStatus("ready");
 
@@ -107,8 +105,6 @@ function App() {
 
   return (
     <div className="relative min-h-screen w-full overflow-x-clip">
-      {/* Canvas Background is set via CSS on body */}
-      
       {status === "loading" && import.meta.env.VITE_SHOW_PRELOADER !== "false" ? (
         <LoadingScreen onComplete={handleLoadingComplete} />
       ) : (
@@ -131,74 +127,7 @@ function App() {
           />
           {/* Main Content */}
           <div>
-        {/* Hero Section */}
-        <main id="top" className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-[var(--page)] px-5 pb-24 pt-28 text-[var(--foreground)] transition-colors duration-300 md:px-8">
-          <MatrixRain isDark={isDark} />
-          <div className="flex flex-col items-center justify-center text-center w-full max-w-4xl mx-auto relative z-10">
-            {/* Status Badge */}
-            <ScrollReveal delay={200} className="w-full min-w-0">
-              <div className="flex items-center justify-center gap-3 mb-4">
-                <div className="relative">
-                  <div className="h-2 w-2 rounded-full bg-[var(--accent)] animate-pulse-slow"></div>
-                </div>
-                <span className="font-body text-xs tracking-widest uppercase text-[var(--muted)]">AVAILABLE FOR WORK</span>
-              </div>
-            </ScrollReveal>
-
-            {/* Main Hero Typography */}
-            <ScrollReveal delay={300} className="w-full min-w-0">
-              <FigmaBoundingBox className="w-full max-w-full overflow-visible px-1 py-1 sm:px-4">
-                <div className="relative w-full">
-                  <h1 className="w-full font-display uppercase text-[clamp(2.1rem,8vw,6rem)] tracking-tight leading-[0.98] text-[var(--foreground)] select-none [text-wrap:balance]">
-                    <span className="block">Designing With Purpose</span>
-                    <span className="block">Coding With Precision</span>
-                  </h1>
-                </div>
-              </FigmaBoundingBox>
-            </ScrollReveal>
-
-            {/* Subheading */}
-            <ScrollReveal delay={400} className="w-full min-w-0">
-              <p className="mx-auto mt-8 max-w-[700px] px-4 text-center font-body text-sm uppercase leading-relaxed tracking-wider text-[var(--muted)] sm:text-base">
-                Specialized in designing and developing responsive web interfaces that balance aesthetics, usability, and performance.
-              </p>
-            </ScrollReveal>
-
-            {/* Dual CTA Button Group */}
-            <ScrollReveal delay={500} className="w-full min-w-0">
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
-                <FigmaBoundingBox className="overflow-visible">
-                  <button
-                    onClick={goProjects}
-                    className="action-button cursor-pointer"
-                  >
-                    See projects
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
-                  </button>
-                </FigmaBoundingBox>
-
-                <FigmaBoundingBox className="overflow-visible">
-                  <a href="#contact" className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-6 py-3 text-sm font-medium text-[var(--foreground)] shadow-xs transition-colors hover:border-[var(--accent)]">
-                    <svg className="w-4 h-4 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 9l3 3m0 0l-3 3m3-3h-11a2 2 0 012-2V5a2 2 0 012-2h11" />
-                    </svg>
-                    Contact me
-                  </a>
-                </FigmaBoundingBox>
-              </div>
-            </ScrollReveal>
-          </div>
-
-          <div className="absolute bottom-8 md:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 w-full z-10">
-            <span className="font-body text-xs tracking-widest uppercase text-[var(--muted)]">SCROLL TO EXPLORE</span>
-            <svg className="w-5 h-5 text-[var(--muted)] animate-bounce-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </div>
-        </main>
-
+        <HeroSection onExploreProjects={() => navigate("projects")} />
 
         {/* Project Showcase */}
         <ProjectShowcase />

@@ -62,9 +62,9 @@ export default function SiteNavigation({ items, currentPage, onBrandClick, isDar
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
-        <div className="mx-auto flex h-20 w-full max-w-[1560px] items-center justify-between px-6 sm:px-10 lg:px-20">
-          <button type="button" onClick={onBrandClick} className="pointer-events-auto font-display text-xl uppercase tracking-tight text-[var(--foreground)]" aria-label={`${siteName} home`}>
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-[var(--page-gutter)]">
+        <div className="mx-auto flex h-24 w-full max-w-[1280px] items-center justify-between">
+          <button type="button" onClick={onBrandClick} className="site-brand pointer-events-auto font-display text-xl uppercase tracking-tight" aria-label={`${siteName} home`}>
             {siteName}
           </button>
           <button type="button" onClick={openMenu} aria-label="Open menu" aria-expanded={isOpen} aria-controls="site-menu" className="site-menu-trigger pointer-events-auto">

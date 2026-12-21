@@ -4,7 +4,7 @@ import SiteNavigation from "./SiteNavigation";
 
 export default function PageLayout({ page, eyebrow, title, description, menuItems, onNavigate, isDark, onToggleTheme, children }) {
   return (
-    <div className="min-h-screen w-full bg-[var(--page)]">
+    <div className="min-h-screen w-full">
       <SiteNavigation
         items={menuItems}
         currentPage={page}
