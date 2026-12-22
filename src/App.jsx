@@ -16,6 +16,7 @@ import ContactPage from "./components/ContactPage";
 import LoadingScreen from "./components/LoadingScreen";
 import SiteNavigation from "./components/SiteNavigation";
 import HeroSection from "./components/HeroSection";
+import CustomCursor from "./components/CustomCursor";
 import SectionHeading from "./components/SectionHeading";
 import { siteName, siteTitle, contactEmail } from "./config";
 
@@ -105,6 +106,7 @@ function App() {
 
   return (
     <div className="relative min-h-screen w-full overflow-x-clip">
+      <CustomCursor />
       {status === "loading" && import.meta.env.VITE_SHOW_PRELOADER !== "false" ? (
         <LoadingScreen onComplete={handleLoadingComplete} />
       ) : (

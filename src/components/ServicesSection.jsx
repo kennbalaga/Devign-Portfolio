@@ -17,7 +17,7 @@ export default function ServicesSection({ showHeading = true }) {
   return (
     <section id="services" className={`section-shell ${showHeading ? "" : "pt-0"}`}>
       <div className="section-inner">
-        {showHeading && <SectionHeading eyebrow="What I do" title="Crafted interfaces. Built for impact." description="Select a service to see what it includes." />}
+        {showHeading && <SectionHeading eyebrow="What I do" title="Crafted interfaces. Built for impact." firstSelectionIndex={0} description="Select a service to see what it includes." />}
         <div className={`${showHeading ? "mt-12 " : ""}grid grid-cols-1 gap-5 md:grid-cols-3`}>
           {services.map((service, index) => {
             const isExpanded = expanded === index;
