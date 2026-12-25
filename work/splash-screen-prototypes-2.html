@@ -1,0 +1,281 @@
+<div id="devign-splash-more">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+    #devign-splash-more {
+      color-scheme: light dark;
+      --canvas: light-dark(#fff, #000);
+      --ink: light-dark(#05070a, #f5f8ff);
+      --muted: light-dark(#617087, #a0aaba);
+      --grid: light-dark(rgba(49,153,231,.13), rgba(81,157,230,.18));
+      --panel: light-dark(#fff, #0b0d12);
+      --inverse: light-dark(#080a0e, #f5f7fc);
+      --inverse-ink: light-dark(#fff, #080a0e);
+      --blue: #3199e7;
+      --purple: #8700ed;
+      --green: #00c75d;
+      --pink: #ef00a7;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    #devign-splash-more * { box-sizing: border-box; }
+    #devign-splash-more .gallery { display: grid; gap: 32px; }
+    #devign-splash-more .prototype { min-width: 0; }
+    #devign-splash-more .prototype-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 12px;
+    }
+    #devign-splash-more h2 {
+      margin: 0;
+      color: var(--ink);
+      font: 700 18px/1.25 'Space Grotesk', sans-serif;
+      letter-spacing: -.025em;
+    }
+    #devign-splash-more .replay { white-space: nowrap; }
+    #devign-splash-more .screen {
+      position: relative; isolation: isolate;
+      width: 100%; height: 480px;
+      overflow: hidden; border-radius: 14px;
+      border: 1px solid var(--grid);
+      background-color: var(--canvas);
+      background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--ink);
+    }
+    #devign-splash-more .chrome {
+      position: absolute; z-index: 5; top: 27px; left: 31px;
+      color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .15em;
+    }
+    #devign-splash-more .chrome.right { left: auto; right: 31px; }
+    #devign-splash-more .caption {
+      position: absolute; z-index: 5; left: 31px; bottom: 26px;
+      color: var(--muted); font-size: 12px;
+    }
+    #devign-splash-more .anton { font: 400 1em/.91 'Anton', Impact, sans-serif; letter-spacing: -.035em; }
+
+    /* Layer Stack: idea, design and build cards land as an editor composition. */
+    #devign-splash-more .layers .stack {
+      position: absolute; left: 50%; top: 52%;
+      width: min(72%, 590px); height: 230px;
+      transform: translate(-50%, -50%);
+    }
+    #devign-splash-more .layers .layer {
+      position: absolute; height: 170px; width: 60%;
+      background: var(--panel); border: 1px solid var(--blue);
+      box-shadow: 0 12px 30px light-dark(#0b274516, #0008);
+      padding: 17px 18px;
+    }
+    #devign-splash-more .layers .layer small {
+      display: block; color: var(--blue); font: 700 11px/1 'Space Grotesk', sans-serif;
+      letter-spacing: .15em;
+    }
+    #devign-splash-more .layers .layer b {
+      display: block; margin-top: 50px;
+      font: 400 56px/.9 'Anton', Impact, sans-serif;
+    }
+    #devign-splash-more .layers .idea { left: 0; top: 0; transform: rotate(-7deg); }
+    #devign-splash-more .layers .design { left: 20%; top: 17px; transform: rotate(1deg); }
+    #devign-splash-more .layers .build { left: 40%; top: 36px; transform: rotate(6deg); }
+    #devign-splash-more .layers .idea b { color: var(--purple); }
+    #devign-splash-more .layers .design b { color: var(--blue); }
+    #devign-splash-more .layers .build b { color: var(--green); }
+    #devign-splash-more .layers .stack-note {
+      position: absolute; top: calc(50% + 150px); left: 50%;
+      transform: translateX(-50%); white-space: nowrap;
+      font-size: 11px; font-weight: 700; letter-spacing: .15em; color: var(--muted);
+    }
+    #devign-splash-more .layers.play .idea { animation: land-left .55s .08s both; }
+    #devign-splash-more .layers.play .design { animation: land-up .55s .22s both; }
+    #devign-splash-more .layers.play .build { animation: land-right .55s .36s both; }
+    #devign-splash-more .layers.play .stack-note { animation: fade-up .35s .75s both; }
+
+    /* Split Reveal: design and development meet at the same seam. */
+    #devign-splash-more .split .half {
+      position: absolute; inset-block: 0; width: 50%;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: min(6vw, 68px);
+    }
+    #devign-splash-more .split .half-left { left: 0; background: var(--canvas); align-items: flex-end; text-align: right; }
+    #devign-splash-more .split .half-right { right: 0; background: var(--inverse); color: var(--inverse-ink); align-items: flex-start; text-align: left; }
+    #devign-splash-more .split .half .eyebrow {
+      font: 700 11px/1.3 'Space Grotesk', sans-serif;
+      letter-spacing: .18em; color: var(--muted);
+    }
+    #devign-splash-more .split .half-right .eyebrow { color: light-dark(#b5c6d9, #566071); }
+    #devign-splash-more .split .half strong {
+      display: block; margin-top: 19px;
+      font: 400 clamp(56px, 8.5vw, 96px)/.86 'Anton', Impact, sans-serif;
+      letter-spacing: -.04em;
+    }
+    #devign-splash-more .split .half-left strong { color: var(--purple); }
+    #devign-splash-more .split .half-right strong { color: var(--green); }
+    #devign-splash-more .split .seam {
+      position: absolute; z-index: 4; top: 0; bottom: 0; left: 50%; width: 2px;
+      background: var(--blue);
+    }
+    #devign-splash-more .split .seam::before,
+    #devign-splash-more .split .seam::after {
+      content: ''; position: absolute; left: -5px;
+      width: 12px; height: 12px; border: 2px solid var(--blue);
+      background: var(--canvas);
+    }
+    #devign-splash-more .split .seam::before { top: 20%; }
+    #devign-splash-more .split .seam::after { bottom: 20%; }
+    #devign-splash-more .split .meet {
+      position: absolute; z-index: 5; left: 50%; bottom: 78px;
+      transform: translateX(-50%);
+      background: var(--blue); color: #fff;
+      padding: 9px 15px; border-radius: 6px;
+      font: 700 11px/1 'Space Grotesk', sans-serif;
+      letter-spacing: .12em; white-space: nowrap;
+    }
+    #devign-splash-more .split.play .half-left { animation: enter-left .55s .08s both; }
+    #devign-splash-more .split.play .half-right { animation: enter-right .55s .08s both; }
+    #devign-splash-more .split.play .seam { animation: draw-down .45s .55s both; }
+    #devign-splash-more .split.play .meet { animation: pop .35s .82s both; }
+
+    /* Blueprint Scan: a single scanner reveals the wordmark like a canvas export. */
+    #devign-splash-more .scan .ruler {
+      position: absolute; top: 77px; left: 9%; right: 9%;
+      display: flex; justify-content: space-between;
+      color: var(--blue); font: 700 10px/1 'Space Grotesk', sans-serif;
+      letter-spacing: .13em;
+    }
+    #devign-splash-more .scan .mark {
+      position: absolute; left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(82%, 740px);
+    }
+    #devign-splash-more .scan .mark .guides {
+      position: absolute; inset: -31px -23px;
+      border: 1px solid var(--blue);
+      opacity: .85;
+    }
+    #devign-splash-more .scan .mark .guides::before,
+    #devign-splash-more .scan .mark .guides::after {
+      content: ''; position: absolute; width: 9px; height: 9px;
+      background: var(--canvas); border: 2px solid var(--blue);
+    }
+    #devign-splash-more .scan .mark .guides::before { top: -5px; left: -5px; }
+    #devign-splash-more .scan .mark .guides::after { bottom: -5px; right: -5px; }
+    #devign-splash-more .scan .mark strong {
+      display: block; text-align: center;
+      font: 400 clamp(70px, 14vw, 170px)/.94 'Anton', Impact, sans-serif;
+      letter-spacing: -.035em;
+      white-space: nowrap;
+    }
+    #devign-splash-more .scan .crosshair {
+      position: absolute; width: 24px; height: 24px;
+      border: 1px solid var(--blue); border-radius: 50%;
+    }
+    #devign-splash-more .scan .crosshair::before,
+    #devign-splash-more .scan .crosshair::after {
+      content: ''; position: absolute; background: var(--blue);
+    }
+    #devign-splash-more .scan .crosshair::before { width: 1px; height: 34px; top: -6px; left: 11px; }
+    #devign-splash-more .scan .crosshair::after { height: 1px; width: 34px; top: 11px; left: -6px; }
+    #devign-splash-more .scan .crosshair.one { top: 28%; left: 15%; }
+    #devign-splash-more .scan .crosshair.two { bottom: 24%; right: 16%; }
+    #devign-splash-more .scan .scan-line {
+      position: absolute; z-index: 4; left: 8%; right: 8%; top: 67%; height: 2px;
+      background: var(--blue);
+      box-shadow: 0 0 20px 4px light-dark(#3199e744, #3199e777);
+    }
+    #devign-splash-more .scan .status {
+      position: absolute; bottom: 75px; right: 9%;
+      font: 700 11px/1 'Space Grotesk', sans-serif;
+      letter-spacing: .16em; color: var(--blue);
+    }
+    #devign-splash-more .scan .status::before {
+      content: ''; display: inline-block; width: 7px; height: 7px;
+      margin-right: 9px; border-radius: 50%; background: var(--green);
+    }
+    #devign-splash-more .scan.play .scan-line { animation: scan-pass .95s .05s both; }
+    #devign-splash-more .scan.play .mark strong { animation: reveal-scan .72s .1s both; }
+    #devign-splash-more .scan.play .guides { animation: fade-up .35s .68s both; }
+    #devign-splash-more .scan.play .status { animation: fade-up .35s .85s both; }
+
+    @keyframes land-left { from { opacity: 0; translate: -110px 30px; } to { opacity: 1; translate: 0 0; } }
+    @keyframes land-up { from { opacity: 0; translate: 0 95px; } to { opacity: 1; translate: 0 0; } }
+    @keyframes land-right { from { opacity: 0; translate: 110px -25px; } to { opacity: 1; translate: 0 0; } }
+    @keyframes enter-left { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+    @keyframes enter-right { from { transform: translateX(100%); } to { transform: translateX(0); } }
+    @keyframes draw-down { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+    @keyframes pop { from { opacity: 0; scale: .75; } to { opacity: 1; scale: 1; } }
+    @keyframes fade-up { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+    @keyframes scan-pass { from { top: 20%; opacity: 0; } 12% { opacity: 1; } to { top: 67%; opacity: 1; } }
+    @keyframes reveal-scan { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+    @media (max-width: 650px) {
+      #devign-splash-more .screen { height: 390px; }
+      #devign-splash-more .chrome { top: 18px; left: 18px; font-size: 9px; }
+      #devign-splash-more .chrome.right { left: auto; right: 18px; }
+      #devign-splash-more .caption { left: 18px; bottom: 18px; font-size: 10px; }
+      #devign-splash-more .layers .stack { width: 84%; height: 165px; }
+      #devign-splash-more .layers .layer { height: 118px; padding: 11px; }
+      #devign-splash-more .layers .layer small { font-size: 8px; }
+      #devign-splash-more .layers .layer b { margin-top: 35px; font-size: clamp(25px, 7vw, 44px); }
+      #devign-splash-more .layers .stack-note { top: calc(50% + 110px); font-size: 8px; }
+      #devign-splash-more .split .half { padding: 17px; }
+      #devign-splash-more .split .half strong { font-size: clamp(29px, 8vw, 52px); }
+      #devign-splash-more .split .half .eyebrow { font-size: 8px; }
+      #devign-splash-more .split .meet { bottom: 65px; font-size: 9px; }
+      #devign-splash-more .scan .mark strong { font-size: clamp(62px, 15vw, 100px); }
+      #devign-splash-more .scan .mark .guides { inset: -16px -12px; }
+      #devign-splash-more .scan .status { bottom: 58px; font-size: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #devign-splash-more *, #devign-splash-more *::before, #devign-splash-more *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+      }
+    }
+  </style>
+
+  <div class="gallery">
+    <section class="prototype" aria-label="Layer Stack na splash screen">
+      <div class="prototype-head"><h2>Layer Stack</h2><button type="button" class="btn cursor-interaction replay">Ulitin ang galaw</button></div>
+      <div class="screen layers play">
+        <span class="chrome">DEVIGN / 01</span><span class="chrome right">LAYERS</span>
+        <div class="stack">
+          <div class="layer idea"><small>01 / CONCEPT</small><b>IDEA</b></div>
+          <div class="layer design"><small>02 / INTERFACE</small><b>DESIGN</b></div>
+          <div class="layer build"><small>03 / EXPERIENCE</small><b>BUILD</b></div>
+        </div>
+        <span class="stack-note">FROM IDEA TO INTERFACE</span>
+        <span class="caption">Three layers land, then transition to the hero · ~1.1 s</span>
+      </div>
+    </section>
+
+    <section class="prototype" aria-label="Split Reveal na splash screen">
+      <div class="prototype-head"><h2>Split Reveal</h2><button type="button" class="btn cursor-interaction replay">Ulitin ang galaw</button></div>
+      <div class="screen split play">
+        <div class="half half-left"><span class="eyebrow">VISUAL THINKING</span><strong class="anton">DESIGN</strong></div>
+        <div class="half half-right"><span class="eyebrow">TECHNICAL CRAFT</span><strong class="anton">DEVELOP</strong></div>
+        <span class="seam" aria-hidden="true"></span><span class="meet">DEVIGN / PORTFOLIO</span>
+      </div>
+    </section>
+
+    <section class="prototype" aria-label="Blueprint Scan na splash screen">
+      <div class="prototype-head"><h2>Blueprint Scan</h2><button type="button" class="btn cursor-interaction replay">Ulitin ang galaw</button></div>
+      <div class="screen scan play">
+        <span class="chrome">DEVIGN / CANVAS</span><span class="chrome right">FRAME 001</span>
+        <div class="ruler"><span>0</span><span>160</span><span>320</span><span>480</span><span>640</span><span>800</span></div>
+        <span class="crosshair one" aria-hidden="true"></span><span class="crosshair two" aria-hidden="true"></span>
+        <div class="mark"><span class="guides" aria-hidden="true"></span><strong>DEVIGN</strong></div>
+        <span class="scan-line" aria-hidden="true"></span><span class="status">CANVAS READY</span>
+        <span class="caption">A blue scan reveals the wordmark · ~1.0 s</span>
+      </div>
+    </section>
+  </div>
+  <script>
+    const devignSplashRoot = document.getElementById('devign-splash-more');
+    devignSplashRoot.querySelectorAll('.prototype').forEach((prototype) => {
+      const screen = prototype.querySelector('.screen');
+      prototype.querySelector('.replay').addEventListener('click', () => {
+        screen.classList.remove('play');
+        void screen.offsetWidth;
+        screen.classList.add('play');
+      });
+    });
+  </script>
+</div>

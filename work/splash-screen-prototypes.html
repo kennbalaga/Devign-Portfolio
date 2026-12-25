@@ -1,0 +1,262 @@
+<div id="devign-splash-prototypes">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+    #devign-splash-prototypes {
+      --p-bg: light-dark(#ffffff, #000000);
+      --p-ink: light-dark(#06080c, #f4f7ff);
+      --p-grid: light-dark(rgba(43, 138, 231, .13), rgba(87, 165, 245, .15));
+      --p-soft: light-dark(#677285, #9ba7b8);
+      --p-blue: #3199e7;
+      --p-purple: #8700ed;
+      --p-green: #04c864;
+      --p-pink: #f000ad;
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--p-ink);
+    }
+
+    #devign-splash-prototypes * { box-sizing: border-box; }
+    #devign-splash-prototypes .splash-gallery { display: grid; gap: 32px; width: 100%; }
+    #devign-splash-prototypes .splash-option { min-width: 0; }
+    #devign-splash-prototypes .splash-option h2 {
+      margin: 0 0 12px;
+      font: 700 18px/1.2 'Space Grotesk', sans-serif;
+      letter-spacing: -.02em;
+      color: var(--p-ink);
+    }
+    #devign-splash-prototypes .splash-frame {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      height: 500px;
+      overflow: hidden;
+      background-color: var(--p-bg);
+      background-image: linear-gradient(to right, var(--p-grid) 1px, transparent 1px), linear-gradient(to bottom, var(--p-grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--p-ink);
+      border: 1px solid var(--p-grid);
+      border-radius: 14px;
+    }
+    #devign-splash-prototypes .corner {
+      position: absolute;
+      z-index: 3;
+      top: 26px;
+      left: 32px;
+      font: 700 11px/1 'Space Grotesk', sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--p-soft);
+    }
+    #devign-splash-prototypes .corner-right { left: auto; right: 32px; }
+    #devign-splash-prototypes .micro-note {
+      position: absolute;
+      z-index: 3;
+      bottom: 27px;
+      left: 32px;
+      font-size: 12px;
+      letter-spacing: .03em;
+      color: var(--p-soft);
+    }
+    #devign-splash-prototypes .brand {
+      font-family: 'Anton', Impact, sans-serif;
+      font-weight: 400;
+      line-height: .91;
+      letter-spacing: -.035em;
+    }
+
+    /* Selection reveal */
+    #devign-splash-prototypes .selection .stage-center {
+      position: absolute;
+      top: 49%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(72%, 550px);
+      display: grid;
+      place-items: center;
+    }
+    #devign-splash-prototypes .selection .brand {
+      font-size: clamp(72px, 13vw, 156px);
+      white-space: nowrap;
+      animation: reveal-word .52s .15s both;
+    }
+    #devign-splash-prototypes .selection-box {
+      position: absolute;
+      z-index: 1;
+      width: 64%; height: 126%;
+      left: 18%; top: -13%;
+      border: 2px solid var(--p-blue);
+      transform: rotate(-5deg) scaleX(.85);
+      animation: draw-frame .62s .35s cubic-bezier(.2,.8,.2,1) both;
+      pointer-events: none;
+    }
+    #devign-splash-prototypes .selection-box i {
+      position: absolute;
+      width: 9px; height: 9px;
+      border: 2px solid var(--p-blue);
+      background: var(--p-bg);
+    }
+    #devign-splash-prototypes .selection-box i:nth-child(1) { top: -6px; left: -6px; }
+    #devign-splash-prototypes .selection-box i:nth-child(2) { top: -6px; right: -6px; }
+    #devign-splash-prototypes .selection-box i:nth-child(3) { bottom: -6px; left: -6px; }
+    #devign-splash-prototypes .selection-box i:nth-child(4) { bottom: -6px; right: -6px; }
+    #devign-splash-prototypes .cursor-purple {
+      position: absolute;
+      z-index: 4;
+      top: -53px; right: 5%;
+      width: 18px; height: 24px;
+      background: var(--p-purple);
+      clip-path: polygon(0 0, 100% 64%, 55% 66%, 43% 100%, 25% 94%, 35% 67%, 0 82%);
+      filter: drop-shadow(0 1px 1px var(--p-bg));
+      animation: cursor-arrive .65s .1s both;
+    }
+    #devign-splash-prototypes .tag-purple {
+      position: absolute; z-index: 3;
+      right: -18%; top: -35px;
+      padding: 11px 21px;
+      border-radius: 8px;
+      background: var(--p-purple);
+      color: white;
+      font: 400 20px/1 'Anton', Impact, sans-serif;
+      box-shadow: 0 10px 25px #0002;
+      animation: reveal-tag .42s .7s both;
+    }
+    #devign-splash-prototypes .selection .subline {
+      position: absolute;
+      bottom: -70px;
+      font-size: 11px; font-weight: 700; letter-spacing: .18em;
+      color: var(--p-soft);
+      white-space: nowrap;
+      animation: reveal-word .4s .85s both;
+    }
+
+    /* Grid assemble */
+    #devign-splash-prototypes .assemble .axis {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: min(58%, 480px);
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+    #devign-splash-prototypes .assemble .pixel-symbol {
+      display: grid;
+      grid-template-columns: repeat(2, 33px);
+      grid-template-rows: repeat(2, 33px);
+      gap: 5px;
+      transform: rotate(-7deg);
+    }
+    #devign-splash-prototypes .assemble .pixel-symbol span { background: var(--p-blue); animation: tile-arrive .45s both; }
+    #devign-splash-prototypes .assemble .pixel-symbol span:nth-child(2) { background: var(--p-purple); animation-delay: .12s; }
+    #devign-splash-prototypes .assemble .pixel-symbol span:nth-child(3) { background: var(--p-pink); animation-delay: .24s; }
+    #devign-splash-prototypes .assemble .pixel-symbol span:nth-child(4) { background: var(--p-green); animation-delay: .36s; }
+    #devign-splash-prototypes .assemble .brand { font-size: clamp(72px, 12vw, 138px); animation: reveal-word .5s .55s both; }
+    #devign-splash-prototypes .assemble .baseline {
+      position: absolute; top: calc(50% + 93px); left: 50%; transform: translateX(-50%);
+      height: 3px; width: min(54%, 465px); background: var(--p-blue);
+      animation: draw-line .45s .72s both;
+    }
+    #devign-splash-prototypes .assemble .nodes span {
+      position: absolute; width: 10px; height: 10px; background: var(--p-blue);
+      animation: tile-arrive .4s both;
+    }
+    #devign-splash-prototypes .assemble .nodes span:nth-child(1) { left: 14%; top: 23%; animation-delay: .08s; }
+    #devign-splash-prototypes .assemble .nodes span:nth-child(2) { right: 18%; top: 30%; animation-delay: .19s; }
+    #devign-splash-prototypes .assemble .nodes span:nth-child(3) { left: 22%; bottom: 27%; animation-delay: .32s; }
+    #devign-splash-prototypes .assemble .nodes span:nth-child(4) { right: 13%; bottom: 20%; animation-delay: .44s; }
+
+    /* Editorial stamp */
+    #devign-splash-prototypes .stamp .stamp-layout {
+      position: absolute; inset: 82px 8% 78px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 12px;
+    }
+    #devign-splash-prototypes .stamp .stamp-left {
+      font: 700 12px/1.5 'Space Grotesk', sans-serif;
+      letter-spacing: .14em;
+      color: var(--p-blue);
+      animation: reveal-word .35s .15s both;
+    }
+    #devign-splash-prototypes .stamp .stamp-brand {
+      justify-self: end;
+      text-align: right;
+      font-size: clamp(62px, 10vw, 124px);
+      animation: stamp-enter .6s .25s both;
+    }
+    #devign-splash-prototypes .stamp .stamp-brand span { display: block; }
+    #devign-splash-prototypes .stamp .stamp-brand span:last-child { color: var(--p-blue); }
+    #devign-splash-prototypes .stamp .label-design,
+    #devign-splash-prototypes .stamp .label-develop {
+      position: absolute;
+      padding: 10px 17px; border-radius: 7px;
+      color: white; font: 400 18px/1 'Anton', Impact, sans-serif;
+      animation: reveal-tag .4s .6s both;
+    }
+    #devign-splash-prototypes .stamp .label-design { top: 23%; right: 15%; background: var(--p-purple); transform: rotate(-6deg); }
+    #devign-splash-prototypes .stamp .label-develop { bottom: 21%; right: 5%; background: var(--p-green); transform: rotate(5deg); animation-delay: .76s; }
+    #devign-splash-prototypes .stamp .rule { position: absolute; left: 8%; right: 8%; bottom: 21%; height: 1px; background: var(--p-blue); transform-origin: left; animation: draw-line .5s .8s both; }
+
+    @keyframes reveal-word { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes reveal-tag { from { opacity: 0; scale: .8; } to { opacity: 1; scale: 1; } }
+    @keyframes draw-frame { from { opacity: 0; transform: rotate(-5deg) scaleX(.65); } to { opacity: 1; transform: rotate(-5deg) scaleX(1); } }
+    @keyframes cursor-arrive { from { opacity: 0; translate: 100px -60px; } to { opacity: 1; translate: 0 0; } }
+    @keyframes tile-arrive { from { opacity: 0; scale: .3; } to { opacity: 1; scale: 1; } }
+    @keyframes draw-line { from { opacity: 0; scale: 0 1; } to { opacity: 1; scale: 1 1; } }
+    @keyframes stamp-enter { from { opacity: 0; transform: translateY(24px) skewY(-4deg); } to { opacity: 1; transform: translateY(0) skewY(0); } }
+    @media (max-width: 590px) {
+      #devign-splash-prototypes .splash-frame { height: 395px; }
+      #devign-splash-prototypes .corner { top: 19px; left: 18px; }
+      #devign-splash-prototypes .corner-right { left: auto; right: 18px; }
+      #devign-splash-prototypes .micro-note { left: 18px; bottom: 19px; }
+      #devign-splash-prototypes .selection .stage-center { width: 75%; }
+      #devign-splash-prototypes .selection .brand { font-size: clamp(52px, 16vw, 88px); }
+      #devign-splash-prototypes .tag-purple { right: -13%; top: -30px; font-size: 14px; padding: 8px 11px; }
+      #devign-splash-prototypes .selection .subline { bottom: -55px; font-size: 8px; }
+      #devign-splash-prototypes .assemble .pixel-symbol { grid-template-columns: repeat(2, 20px); grid-template-rows: repeat(2, 20px); }
+      #devign-splash-prototypes .assemble .axis { gap: 12px; width: 72%; }
+      #devign-splash-prototypes .assemble .brand { font-size: clamp(56px, 14vw, 83px); }
+      #devign-splash-prototypes .assemble .baseline { top: calc(50% + 62px); }
+      #devign-splash-prototypes .stamp .stamp-layout { inset: 76px 8% 60px; }
+      #devign-splash-prototypes .stamp .stamp-brand { font-size: clamp(52px, 13vw, 80px); }
+      #devign-splash-prototypes .stamp .stamp-left { font-size: 9px; }
+      #devign-splash-prototypes .stamp .label-design, #devign-splash-prototypes .stamp .label-develop { font-size: 13px; padding: 7px 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #devign-splash-prototypes *, #devign-splash-prototypes *::before, #devign-splash-prototypes *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; }
+    }
+  </style>
+
+  <div class="splash-gallery" aria-label="Tatlong prototype ng splash screen">
+    <section class="splash-option selection" aria-label="Selection Reveal na splash screen">
+      <h2>Selection Reveal</h2>
+      <div class="splash-frame">
+        <span class="corner">DEVIGN / SPLASH</span><span class="corner corner-right">DESIGN + DEVELOPMENT</span>
+        <div class="stage-center">
+          <div class="selection-box" aria-hidden="true"><i></i><i></i><i></i><i></i><b class="cursor-purple"></b><span class="tag-purple">DESIGN</span></div>
+          <strong class="brand">DEVIGN</strong>
+          <span class="subline">DESIGNING AND BUILDING DIGITAL EXPERIENCES</span>
+        </div>
+        <span class="micro-note">Frame draws in, then opens into the hero · ~1.2 s</span>
+      </div>
+    </section>
+    <section class="splash-option assemble" aria-label="Grid Assemble na splash screen">
+      <h2>Grid Assemble</h2>
+      <div class="splash-frame">
+        <span class="corner">DEVIGN / SPLASH</span><span class="corner corner-right">DESIGN + DEVELOPMENT</span>
+        <div class="nodes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="axis"><div class="pixel-symbol" aria-hidden="true"><span></span><span></span><span></span><span></span></div><strong class="brand">DEVIGN</strong></div>
+        <div class="baseline" aria-hidden="true"></div>
+        <span class="micro-note">Grid points assemble into a mark · ~0.9 s</span>
+      </div>
+    </section>
+    <section class="splash-option stamp" aria-label="Editorial Stamp na splash screen">
+      <h2>Editorial Stamp</h2>
+      <div class="splash-frame">
+        <span class="corner">DEVIGN / SPLASH</span><span class="corner corner-right">DESIGN + DEVELOPMENT</span>
+        <div class="stamp-layout"><div class="stamp-left">VISUAL THINKING<br>BUILT TO WORK<br>2026 — PORTFOLIO</div><strong class="brand stamp-brand"><span>DE</span><span>VIGN</span></strong></div>
+        <span class="label-design">DESIGN</span><span class="label-develop">DEVELOP</span><span class="rule" aria-hidden="true"></span>
+        <span class="micro-note">Type lands like a design stamp · ~1.0 s</span>
+      </div>
+    </section>
+  </div>
+</div>

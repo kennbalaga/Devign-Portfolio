@@ -1,0 +1,201 @@
+<div id="devign-color-mark-prototype">
+  <style>
+    #devign-color-mark-prototype {
+      color-scheme: light dark;
+      --mark-canvas: light-dark(#ffffff, #000000);
+      --mark-grid: light-dark(rgba(49, 153, 231, .15), rgba(75, 151, 226, .18));
+      --mark-ink: light-dark(#101820, #f6f8fc);
+      --mark-blue: #3199e7;
+      --mark-purple: #7800ee;
+      --mark-pink: #ef00ae;
+      --mark-green: #00c864;
+      color: var(--mark-ink);
+    }
+    #devign-color-mark-prototype * { box-sizing: border-box; }
+    #devign-color-mark-prototype .preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    #devign-color-mark-prototype .preview-head h2 {
+      margin: 0;
+      color: var(--mark-ink);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    #devign-color-mark-prototype .preview-head button { white-space: nowrap; }
+    #devign-color-mark-prototype .stage {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      height: 540px;
+      overflow: hidden;
+      border: 1px solid var(--mark-grid);
+      border-radius: 14px;
+      background-color: var(--mark-canvas);
+      background-image:
+        linear-gradient(to right, var(--mark-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--mark-grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    #devign-color-mark-prototype .scene {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 216px;
+      height: 216px;
+      transform: translate(-50%, -50%);
+    }
+    #devign-color-mark-prototype .tiles {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      left: 50%;
+      display: grid;
+      grid-template-columns: repeat(2, 58px);
+      grid-template-rows: repeat(2, 54px);
+      gap: 8px;
+      transform: translate(-50%, -50%) rotate(-8deg);
+    }
+    #devign-color-mark-prototype .tile { display: block; }
+    #devign-color-mark-prototype .tile.blue { background: var(--mark-blue); }
+    #devign-color-mark-prototype .tile.purple { background: #8600ef; }
+    #devign-color-mark-prototype .tile.pink { background: var(--mark-pink); }
+    #devign-color-mark-prototype .tile.green { background: var(--mark-green); }
+
+    #devign-color-mark-prototype .box {
+      position: absolute;
+      z-index: 2;
+      left: 21px;
+      top: 21px;
+      width: 174px;
+      height: 174px;
+      border: 2px solid var(--mark-blue);
+      background: rgba(49, 153, 231, .075);
+      transform: rotate(-6deg);
+      opacity: 1;
+    }
+    #devign-color-mark-prototype .box i {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border: 2px solid var(--mark-blue);
+      background: var(--mark-canvas);
+    }
+    #devign-color-mark-prototype .box i:nth-child(1) { top: -6px; left: -6px; }
+    #devign-color-mark-prototype .box i:nth-child(2) { top: -6px; right: -6px; }
+    #devign-color-mark-prototype .box i:nth-child(3) { bottom: -6px; left: -6px; }
+    #devign-color-mark-prototype .box i:nth-child(4) { bottom: -6px; right: -6px; }
+    #devign-color-mark-prototype .collaborator {
+      position: absolute;
+      z-index: 3;
+      left: 0;
+      top: 0;
+      display: flex;
+      align-items: flex-start;
+      opacity: 1;
+      filter: drop-shadow(0 6px 8px rgba(10, 18, 31, .16));
+    }
+    #devign-color-mark-prototype .collaborator-float {
+      display: flex;
+      align-items: flex-start;
+    }
+    #devign-color-mark-prototype .collaborator svg {
+      width: 24px;
+      height: 28px;
+      flex: none;
+      color: var(--mark-purple);
+    }
+    #devign-color-mark-prototype .tile.blue { --tile-x: -18px; --tile-y: -18px; }
+    #devign-color-mark-prototype .tile.purple { --tile-x: 18px; --tile-y: -18px; }
+    #devign-color-mark-prototype .tile.pink { --tile-x: -18px; --tile-y: 18px; }
+    #devign-color-mark-prototype .tile.green { --tile-x: 18px; --tile-y: 18px; }
+    #devign-color-mark-prototype .stage.play .tile { animation: mark-tile-cycle 5s linear infinite; }
+    #devign-color-mark-prototype .stage.play .box { animation: mark-box-cycle 5s linear infinite; }
+    #devign-color-mark-prototype .stage.play .box i { animation: mark-handle-cycle 5s linear infinite; }
+    #devign-color-mark-prototype .stage.play .collaborator {
+      animation: mark-cursor-route 5s linear infinite, mark-cursor-opacity 5s linear infinite;
+    }
+    #devign-color-mark-prototype .stage.play .collaborator-float { animation: mark-cursor-float 5s linear infinite; }
+
+    @keyframes mark-tile-cycle {
+      0% { opacity: 0; transform: translate(var(--tile-x), var(--tile-y)) scale(.82); }
+      11%, 84% { opacity: 1; transform: translate(0, 0) scale(1); }
+      94%, 100% { opacity: 0; transform: translate(0, 0) scale(1); }
+    }
+    @keyframes mark-box-cycle {
+      0%, 23% { width: 34px; height: 48px; opacity: 0; transform: rotate(0deg); }
+      25% { width: 115px; height: 121px; opacity: .8; transform: rotate(0deg); }
+      27% { width: 157px; height: 158px; opacity: 1; transform: rotate(0deg); }
+      29% { width: 172px; height: 172px; opacity: 1; transform: rotate(0deg); }
+      31% { width: 174px; height: 174px; opacity: 1; transform: rotate(0deg); }
+      40.4%, 84% { width: 174px; height: 174px; opacity: 1; transform: rotate(-6deg); }
+      94% { width: 174px; height: 174px; opacity: 0; transform: rotate(-6deg); }
+      100% { width: 34px; height: 48px; opacity: 0; transform: rotate(0deg); }
+    }
+    @keyframes mark-handle-cycle {
+      0%, 29% { opacity: 0; }
+      31%, 84% { opacity: 1; }
+      94%, 100% { opacity: 0; }
+    }
+    @keyframes mark-cursor-route {
+      0%, 8% { left: -25px; top: -5px; }
+      11% { left: -20px; top: 2px; }
+      14% { left: -2px; top: 15px; }
+      17% { left: 25px; top: 37px; }
+      20% { left: 45px; top: 55px; }
+      23% { left: 55px; top: 69px; }
+      25% { left: 135.9px; top: 141.8px; }
+      27% { left: 177.5px; top: 179.3px; }
+      29% { left: 192.8px; top: 193px; }
+      31%, 100% { left: 195px; top: 195px; }
+    }
+    @keyframes mark-cursor-opacity {
+      0%, 8% { opacity: 0; }
+      12%, 31% { opacity: 1; }
+      40.4%, 100% { opacity: 0; }
+    }
+    @keyframes mark-cursor-float {
+      0%, 40.4% { transform: translate3d(0, 0, 0); }
+      51% { transform: translate3d(-4px, -6px, 0); }
+      62% { transform: translate3d(-8px, 1px, 0); }
+      73% { transform: translate3d(-3px, 6px, 0); }
+      84%, 100% { transform: translate3d(0, 0, 0); }
+    }
+    @media (max-width: 520px) {
+      #devign-color-mark-prototype .stage { height: 410px; }
+      #devign-color-mark-prototype .scene { transform: translate(-50%, -50%) scale(.78); }
+    }
+  </style>
+
+  <div class="preview-head">
+    <h2>Color Mark Splash</h2>
+    <button type="button" class="btn cursor-interaction" aria-label="Ulitin ang animation">Ulitin ang galaw</button>
+  </div>
+  <div class="stage play" role="img" aria-label="Apat na makukulay na tile sa gitna. Ang violet na cursor ay papalapit, hinihila ang asul na selection box, at unti-unting nawawala matapos mabuo ito.">
+    <div class="scene">
+      <div class="tiles" aria-hidden="true">
+        <span class="tile blue"></span><span class="tile purple"></span>
+        <span class="tile pink"></span><span class="tile green"></span>
+      </div>
+      <div class="box is-complete" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="collaborator" aria-hidden="true">
+        <div class="collaborator-float">
+          <svg viewBox="0 0 28 32" fill="none"><path d="M2 2 23 14l-9 2-4 11L2 2Z" fill="currentColor" stroke="var(--mark-canvas)" stroke-width="2.5" stroke-linejoin="round" /></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const markRoot = document.getElementById('devign-color-mark-prototype');
+    const markStage = markRoot.querySelector('.stage');
+    markRoot.querySelector('button').addEventListener('click', () => {
+      markStage.classList.remove('play');
+      void markStage.offsetWidth;
+      markStage.classList.add('play');
+    });
+  </script>
+</div>

@@ -1,0 +1,143 @@
+<div id="splash-loader-sequential-lift">
+  <style>
+    #splash-loader-sequential-lift { max-width: 626px; margin: 0 auto; }
+    #splash-loader-sequential-lift * { box-sizing: border-box; }
+    #splash-loader-sequential-lift .stage {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      min-height: 360px;
+      aspect-ratio: 626 / 468;
+      overflow: hidden;
+      background: #1f1f1f;
+    }
+    #splash-loader-sequential-lift .scene {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 350px;
+      height: 350px;
+      transform: translate(-50%, -50%);
+    }
+    #splash-loader-sequential-lift .tiles {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: 50%;
+      display: grid;
+      grid-template-columns: repeat(2, 100px);
+      grid-template-rows: repeat(2, 105px);
+      gap: 11px;
+      transform: translate(-50%, -50%) rotate(-10deg);
+    }
+    #splash-loader-sequential-lift .tile {
+      display: block;
+      animation:
+        loader-tile-enter .7s ease-out both,
+        loader-tile-lift 2.8s ease-in-out infinite;
+    }
+    #splash-loader-sequential-lift .tile.blue { animation-delay: 0s, 2.6s; background: #08b9f4; }
+    #splash-loader-sequential-lift .tile.purple { animation-delay: 0s, 2.95s; background: #ac00f4; }
+    #splash-loader-sequential-lift .tile.pink { animation-delay: 0s, 3.3s; background: #f000a8; }
+    #splash-loader-sequential-lift .tile.green { animation-delay: 0s, 3.65s; background: #00e48e; }
+    #splash-loader-sequential-lift .selection {
+      position: absolute;
+      z-index: 3;
+      top: 45px;
+      left: 42px;
+      width: 266px;
+      height: 260px;
+      border: 2px solid #3199e7;
+      background: transparent;
+      transform: rotate(-6deg);
+      animation: loader-frame-enter 2.6s linear both;
+    }
+    #splash-loader-sequential-lift .selection i {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border: 2px solid #3199e7;
+      background: #1f1f1f;
+      animation: loader-handle-enter 2.6s linear both;
+    }
+    #splash-loader-sequential-lift .selection i:nth-child(1) { top: -6px; left: -6px; }
+    #splash-loader-sequential-lift .selection i:nth-child(2) { top: -6px; right: -6px; }
+    #splash-loader-sequential-lift .selection i:nth-child(3) { bottom: -6px; left: -6px; }
+    #splash-loader-sequential-lift .selection i:nth-child(4) { bottom: -6px; right: -6px; }
+    #splash-loader-sequential-lift .cursor {
+      position: absolute;
+      z-index: 4;
+      top: 305px;
+      left: 308px;
+      width: 24px;
+      height: 28px;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .2));
+      animation:
+        loader-cursor-route 2.6s linear both,
+        loader-cursor-fade 2.6s linear both;
+    }
+    #splash-loader-sequential-lift .cursor svg {
+      display: block;
+      width: 24px;
+      height: 28px;
+      color: #7800ee;
+    }
+    @keyframes loader-tile-enter {
+      from { opacity: .4; }
+      to { opacity: 1; }
+    }
+    @keyframes loader-frame-enter {
+      0%, 25% { width: 30px; height: 40px; opacity: 0; transform: rotate(0deg); }
+      35% { width: 79px; height: 86px; opacity: 1; transform: rotate(0deg); }
+      45% { width: 169px; height: 170px; opacity: 1; transform: rotate(0deg); }
+      55% { width: 241px; height: 237px; opacity: 1; transform: rotate(0deg); }
+      60% { width: 266px; height: 260px; opacity: 1; transform: rotate(0deg); }
+      85%, 100% { width: 266px; height: 260px; opacity: 1; transform: rotate(-6deg); }
+    }
+    @keyframes loader-handle-enter {
+      0%, 55% { opacity: 0; }
+      60%, 100% { opacity: 1; }
+    }
+    @keyframes loader-cursor-route {
+      0%, 10% { left: 8px; top: 6px; }
+      16% { left: 30px; top: 29px; }
+      25% { left: 72px; top: 85px; }
+      35% { left: 121px; top: 131px; }
+      45% { left: 211px; top: 215px; }
+      55% { left: 283px; top: 282px; }
+      60%, 100% { left: 308px; top: 305px; }
+    }
+    @keyframes loader-cursor-fade {
+      0% { opacity: 0; }
+      10%, 60% { opacity: 1; }
+      85%, 100% { opacity: 0; }
+    }
+    @keyframes loader-tile-lift {
+      0%, 10%, 48%, 100% { transform: translateY(0) scale(1); filter: brightness(1); }
+      27% { transform: translateY(-5px) scale(1.02); filter: brightness(1.12); }
+    }
+    @media (max-width: 560px) {
+      #splash-loader-sequential-lift .scene { transform: translate(-50%, -50%) scale(.68); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #splash-loader-sequential-lift .tile,
+      #splash-loader-sequential-lift .selection,
+      #splash-loader-sequential-lift .selection i,
+      #splash-loader-sequential-lift .cursor { animation: none; }
+      #splash-loader-sequential-lift .cursor { opacity: 0; }
+    }
+  </style>
+
+  <div class="stage" role="img" aria-label="Loading prototype: cursor na bumubuo ng asul na box; pagkatapos ay isa-isang bahagyang umaangat at lumiliwanag ang apat na tile habang naghihintay.">
+    <div class="scene">
+      <div class="tiles" aria-hidden="true">
+        <span class="tile blue"></span><span class="tile purple"></span>
+        <span class="tile pink"></span><span class="tile green"></span>
+      </div>
+      <div class="selection" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="cursor" aria-hidden="true">
+        <svg viewBox="0 0 28 32" fill="none"><path d="M2 2 23 14l-9 2-4 11L2 2Z" fill="currentColor" stroke="#1f1f1f" stroke-width="2.5" stroke-linejoin="round" /></svg>
+      </div>
+    </div>
+  </div>
+</div>

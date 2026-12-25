@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react";
+﻿import { useState, useEffect, useCallback } from "react";
 import useLenis, { getLenis } from "./hooks/useLenis";
 import { flushSync } from "react-dom";
 import useTheme from "./hooks/useTheme";
@@ -32,8 +32,10 @@ function App() {
   useLenis();
   const [isDark, toggleTheme] = useTheme();
   const [view, setView] = useState(getPageFromUrl);
-  const [status, setStatus] = useState(
-    import.meta.env.VITE_SHOW_PRELOADER !== "false" ? "loading" : "ready"
+  const [status, setStatus] = useState(() =>
+    import.meta.env.VITE_SHOW_PRELOADER === "false" || window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "ready"
+      : "loading"
   );
 
   useEffect(() => {
@@ -93,7 +95,8 @@ function App() {
     else switchView(nextView);
   };
 
-  const handleLoadingComplete = () => setStatus("ready");
+  const handleLoadingExit = useCallback(() => setStatus("exiting"), []);
+  const handleLoadingComplete = useCallback(() => setStatus("ready"), []);
 
   const menuItems = [
     { label: "Home", action: () => navigate("home") },
@@ -102,14 +105,12 @@ function App() {
     { label: "About me", action: () => navigate("about") },
     { label: "Contact", action: () => navigate("contact") },
   ];
-  const pageProps = { menuItems, onNavigate: navigate, isDark, onToggleTheme: toggleTheme };
+  const pageProps = { menuItems, onNavigate: navigate, isDark, onToggleTheme: toggleTheme, brandHidden: status === "exiting" };
 
   return (
     <div className="relative min-h-screen w-full overflow-x-clip">
-      <CustomCursor />
-      {status === "loading" && import.meta.env.VITE_SHOW_PRELOADER !== "false" ? (
-        <LoadingScreen onComplete={handleLoadingComplete} />
-      ) : (
+      {status === "ready" && <CustomCursor />}
+      {status !== "loading" && (
         view === "projects" ? (
           <ProjectsPage {...pageProps} />
         ) : view === "services" ? (
@@ -126,6 +127,7 @@ function App() {
             onBrandClick={() => navigate("home")}
             isDark={isDark}
             onToggleTheme={toggleTheme}
+            brandHidden={status === "exiting"}
           />
           {/* Main Content */}
           <div>
@@ -164,6 +166,9 @@ function App() {
       )
       )
     }
+      {status !== "ready" && (
+        <LoadingScreen onExitStart={handleLoadingExit} onComplete={handleLoadingComplete} />
+      )}
     </div>
   )
 }

@@ -1,0 +1,120 @@
+<div id="devign-splash-reference">
+  <style>
+    #devign-splash-reference { max-width: 626px; margin: 0 auto; }
+    #devign-splash-reference * { box-sizing: border-box; }
+    #devign-splash-reference .splash-stage {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      aspect-ratio: 626 / 468;
+      min-height: 360px;
+      overflow: hidden;
+      background: #1f1f1f;
+    }
+    #devign-splash-reference .scene {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 350px;
+      height: 350px;
+      transform: translate(-50%, -50%);
+    }
+    #devign-splash-reference .tiles {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: 50%;
+      display: grid;
+      grid-template-columns: repeat(2, 100px);
+      grid-template-rows: repeat(2, 105px);
+      gap: 11px;
+      transform: translate(-50%, -50%) rotate(-10deg);
+    }
+    #devign-splash-reference .tile { display: block; animation: splash-tile-in 6.8s ease-in-out infinite; }
+    #devign-splash-reference .tile.blue { --dx: -24px; --dy: -20px; background: #08b9f4; }
+    #devign-splash-reference .tile.purple { --dx: 24px; --dy: -20px; background: #ac00f4; }
+    #devign-splash-reference .tile.pink { --dx: -24px; --dy: 20px; background: #f000a8; }
+    #devign-splash-reference .tile.green { --dx: 24px; --dy: 20px; background: #00e48e; }
+    #devign-splash-reference .selection {
+      position: absolute;
+      z-index: 3;
+      top: 45px;
+      left: 42px;
+      width: 266px;
+      height: 260px;
+      border: 2px solid #8bcfff;
+      background: transparent;
+      transform: rotate(20deg);
+      animation: splash-frame 6.8s linear infinite;
+    }
+    #devign-splash-reference .cursor {
+      position: absolute;
+      z-index: 4;
+      top: 98px;
+      left: 344px;
+      display: flex;
+      align-items: flex-start;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .2));
+      animation: splash-cursor-route 6.8s linear infinite, splash-cursor-opacity 6.8s linear infinite;
+    }
+    #devign-splash-reference .cursor svg {
+      display: block;
+      width: 24px;
+      height: 28px;
+      flex: none;
+      color: #7800ee;
+    }
+    @keyframes splash-tile-in {
+      0% { opacity: .4; transform: translate(var(--dx), var(--dy)) scale(.92); }
+      12%, 82% { opacity: 1; transform: translate(0, 0) scale(1); }
+      93%, 100% { opacity: 0; transform: translate(0, 0) scale(1); }
+    }
+    @keyframes splash-frame {
+      0%, 20% { width: 30px; height: 40px; opacity: 0; transform: rotate(0deg); }
+      22% { width: 79px; height: 86px; opacity: 1; transform: rotate(0deg); }
+      25% { width: 169px; height: 170px; opacity: 1; transform: rotate(0deg); }
+      29% { width: 241px; height: 237px; opacity: 1; transform: rotate(0deg); }
+      32% { width: 266px; height: 260px; opacity: 1; transform: rotate(0deg); }
+      44%, 82% { width: 266px; height: 260px; opacity: 1; transform: rotate(20deg); }
+      93% { width: 266px; height: 260px; opacity: 0; transform: rotate(20deg); }
+      100% { width: 30px; height: 40px; opacity: 0; transform: rotate(0deg); }
+    }
+    @keyframes splash-cursor-route {
+      0%, 4% { left: 8px; top: 6px; }
+      8% { left: 12px; top: 10px; }
+      12% { left: 30px; top: 29px; }
+      16% { left: 49px; top: 55px; }
+      20% { left: 72px; top: 85px; }
+      22% { left: 121px; top: 131px; }
+      25% { left: 211px; top: 215px; }
+      29% { left: 283px; top: 282px; }
+      32%, 100% { left: 308px; top: 305px; }
+    }
+    @keyframes splash-cursor-opacity {
+      0%, 4% { opacity: 0; }
+      9%, 32% { opacity: 1; }
+      40%, 100% { opacity: 0; }
+    }
+    @media (max-width: 560px) {
+      #devign-splash-reference .scene { transform: translate(-50%, -50%) scale(.68); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #devign-splash-reference .tile,
+      #devign-splash-reference .selection,
+      #devign-splash-reference .cursor { animation: none; }
+    }
+  </style>
+
+  <div class="splash-stage" role="img" aria-label="Splash screen prototype: apat na makukulay na parisukat, nakatagilid na light blue selection box, at violet na cursor na gumuguhit ng box.">
+    <div class="scene">
+      <div class="tiles" aria-hidden="true">
+        <span class="tile blue"></span><span class="tile purple"></span>
+        <span class="tile pink"></span><span class="tile green"></span>
+      </div>
+      <div class="selection" aria-hidden="true"></div>
+      <div class="cursor" aria-hidden="true">
+        <svg viewBox="0 0 28 32" fill="none"><path d="M2 2 23 14l-9 2-4 11L2 2Z" fill="currentColor" stroke="#1f1f1f" stroke-width="2.5" stroke-linejoin="round" /></svg>
+      </div>
+    </div>
+  </div>
+</div>

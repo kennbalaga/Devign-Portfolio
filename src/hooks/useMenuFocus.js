@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { getLenis } from "./useLenis";
 
-export default function useMenuFocus(isOpen, setIsOpen) {
+export default function useMenuFocus(isOpen, setIsOpen, triggerRef) {
   const menuRef = useRef(null);
 
   useEffect(() => {
@@ -12,7 +12,7 @@ export default function useMenuFocus(isOpen, setIsOpen) {
     const lenis = getLenis();
     lenis?.stop();
     document.body.style.overflow = "hidden";
-    const frame = requestAnimationFrame(() => menuRef.current?.querySelector('[aria-label="Close menu"]')?.focus());
+    const frame = requestAnimationFrame(() => triggerRef.current?.focus());
 
     const onKeyDown = (event) => {
       if (event.key === "Escape") {
@@ -20,14 +20,18 @@ export default function useMenuFocus(isOpen, setIsOpen) {
         return;
       }
       if (event.key !== "Tab") return;
-      const focusable = [...(menuRef.current?.querySelectorAll('a[href]:not([tabindex="-1"]), button:not([tabindex="-1"])') ?? [])];
+      const focusable = [
+        triggerRef.current,
+        ...(menuRef.current?.querySelectorAll('a[href]:not([tabindex="-1"]), button:not([tabindex="-1"])') ?? []),
+      ].filter(Boolean);
       if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
-      if (event.shiftKey && (document.activeElement === first || !menuRef.current?.contains(document.activeElement))) {
+      const focusIsInside = document.activeElement === triggerRef.current || menuRef.current?.contains(document.activeElement);
+      if (event.shiftKey && (document.activeElement === first || !focusIsInside)) {
         event.preventDefault();
         last.focus();
-      } else if (!event.shiftKey && (document.activeElement === last || !menuRef.current?.contains(document.activeElement))) {
+      } else if (!event.shiftKey && (document.activeElement === last || !focusIsInside)) {
         event.preventDefault();
         first.focus();
       }
@@ -41,7 +45,7 @@ export default function useMenuFocus(isOpen, setIsOpen) {
       lenis?.start();
       if (previousFocus instanceof HTMLElement) previousFocus.focus();
     };
-  }, [isOpen, setIsOpen]);
+  }, [isOpen, setIsOpen, triggerRef]);
 
   return menuRef;
 }

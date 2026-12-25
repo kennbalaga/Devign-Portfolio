@@ -2,7 +2,7 @@ import Footer from "./Footer";
 import SectionHeading from "./SectionHeading";
 import SiteNavigation from "./SiteNavigation";
 
-export default function PageLayout({ page, eyebrow, title, description, menuItems, onNavigate, isDark, onToggleTheme, children }) {
+export default function PageLayout({ page, eyebrow, title, description, menuItems, onNavigate, isDark, onToggleTheme, brandHidden, children }) {
   return (
     <div className="min-h-screen w-full">
       <SiteNavigation
@@ -11,6 +11,7 @@ export default function PageLayout({ page, eyebrow, title, description, menuItem
         onBrandClick={() => onNavigate("home")}
         isDark={isDark}
         onToggleTheme={onToggleTheme}
+        brandHidden={brandHidden}
       />
       <main>
         <section className="section-shell pb-0 pt-32">

@@ -16,6 +16,7 @@
 }
 
 .custom-cursor[data-visible="true"] { opacity: 1; visibility: visible; }
+.site-menu-open .custom-cursor-tag { display: none; }
 .custom-cursor[data-interactive="true"] { --custom-cursor-color: #0aca56; }
 
 .custom-cursor-pointer {
