@@ -11,7 +11,7 @@ export default function AboutPage(props) {
       title="About me"
       description="A closer look at Kenn Balaga and the thinking behind the work."
     >
-      <AboutSection showHeading={false} onContact={() => props.onNavigate("contact")} />
+      <AboutSection showHeading={false} onContact={() => props.onNavigate("contact")} onReadStory={() => props.onNavigate("projects")} readStoryLabel="View projects" />
       <ApproachSection />
     </PageLayout>
   );

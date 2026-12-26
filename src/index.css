@@ -119,6 +119,26 @@ html.theme-transitioning *::after {
     text-wrap: balance;
   }
 
+  .section-heading-layout { margin-bottom: 3rem; }
+
+  .section-heading-layout--split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 360px);
+    align-items: end;
+    gap: clamp(2rem, 4vw, 4.5rem);
+  }
+
+  .section-heading-main { min-width: 0; }
+
+  .section-heading-description {
+    justify-self: end;
+    max-width: 34ch;
+    padding-bottom: 0.2rem;
+    font-size: clamp(0.875rem, 1.1vw, 1rem);
+    line-height: 1.55;
+    text-align: right;
+  }
+
   .section-heading-reveal.reveal-on-scroll {
     opacity: 1;
     transform: none;
@@ -328,6 +348,11 @@ html.theme-transitioning *::after {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
   }
+}
+
+@media (max-width: 900px) {
+  .section-heading-layout--split { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .section-heading-description { justify-self: start; max-width: 40ch; text-align: left; }
 }
 
 @media (max-width: 640px) {

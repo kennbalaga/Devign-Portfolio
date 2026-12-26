@@ -1,0 +1,27 @@
+.card-selection-frame {
+  position: absolute;
+  z-index: 2;
+  inset: -8px;
+  border: 1.5px solid #3199e7;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0) scale(.985);
+  transition: opacity 250ms ease, transform 350ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.card-selection-frame i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid #3199e7;
+  background: var(--page);
+}
+
+.card-selection-frame i:nth-child(1) { top: -5px; left: -5px; }
+.card-selection-frame i:nth-child(2) { top: -5px; right: -5px; }
+.card-selection-frame i:nth-child(3) { bottom: -5px; left: -5px; }
+.card-selection-frame i:nth-child(4) { bottom: -5px; right: -5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-selection-frame { transition-duration: 0.01ms; }
+}

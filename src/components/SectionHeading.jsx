@@ -204,9 +204,10 @@ export default function SectionHeading({ eyebrow, title, description, firstSelec
 
   return (
     <ScrollReveal className="section-heading-reveal">
-      <div className="mb-12 max-w-3xl">
-        <p className="section-kicker mb-4">{eyebrow}</p>
-        <Heading ref={headingRef} className="section-title" aria-label={title}>
+      <div className={`section-heading-layout ${description ? "section-heading-layout--split" : ""}`}>
+        <div className="section-heading-main">
+          <p className="section-kicker mb-4">{eyebrow}</p>
+          <Heading ref={headingRef} className="section-title" aria-label={title}>
           <span aria-hidden="true">
             {words.map((word, wordIndex) => (
               <span
@@ -244,8 +245,9 @@ export default function SectionHeading({ eyebrow, title, description, firstSelec
               </span>
             ))}
           </span>
-        </Heading>
-        {description && <p className="section-copy mt-5 max-w-2xl text-sm sm:text-base">{description}</p>}
+          </Heading>
+        </div>
+        {description && <p className="section-copy section-heading-description">{description}</p>}
       </div>
     </ScrollReveal>
   );

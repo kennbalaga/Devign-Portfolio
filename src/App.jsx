@@ -143,7 +143,7 @@ function App() {
         <TechStackSection />
 
         {/* About Section */}
-        <AboutSection />
+        <AboutSection onReadStory={() => navigate("about")} />
 
         {/* Approach Section */}
         <ApproachSection />
